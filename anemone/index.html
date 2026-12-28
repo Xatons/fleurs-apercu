@@ -72,14 +72,38 @@ header nav{display:flex;gap:26px}
 #row img{width:66px;height:66px;margin:0 auto 2px}
 @media(max-width:760px){#hero .duo{grid-template-columns:minmax(0,1fr);padding-top:26px}#big{max-width:360px;margin-top:-6px}#say{margin-top:18px;font-size:17px}#hero .btn{margin-top:18px}}
 </style>
+<style>
+/* accueil : une fleur s'ouvre depuis le cœur de la précédente */
+@property --r{syntax:'<percentage>';inherits:false;initial-value:0%}
+header,#hero{transition:background-color 1s ease,color 1s ease}
+#fleur{position:relative;width:100%;max-width:620px;margin-inline:auto;aspect-ratio:1}
+#fleur img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#fleur .vient{animation:eclot 1.3s cubic-bezier(.45,0,.15,1) both;-webkit-mask:radial-gradient(circle closest-side at 50% 56%,#000 calc(var(--r) - 45%),#0000 var(--r));mask:radial-gradient(circle closest-side at 50% 56%,#000 calc(var(--r) - 45%),#0000 var(--r))}
+#fleur .part{animation:part 1.3s cubic-bezier(.45,0,.15,1) both;-webkit-mask:radial-gradient(circle closest-side at 50% 56%,#0000 calc(var(--r) - 45%),#000 var(--r));mask:radial-gradient(circle closest-side at 50% 56%,#0000 calc(var(--r) - 45%),#000 var(--r))}
+@keyframes eclot{from{--r:0%;transform:scale(.88)}to{--r:215%;transform:none}}
+@keyframes part{from{--r:0%;transform:none}to{--r:215%;transform:scale(1.05)}}
+#who,#say{transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1)}#say{transition-delay:.08s}
+#go{transition:color .5s ease,background-color 1s ease;white-space:nowrap}
+#hero.change :is(#who,#say){opacity:0;transition:opacity .22s ease;transition-delay:0s}#hero.change #say{transform:translateY(10px)}#hero.change #go{color:#0000;transition:color .2s ease,background-color 1s ease}
+#hero .btn,#pl{vertical-align:top}
+#pl{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;margin:26px 0 0 10px;border:1.5px solid;border-radius:50%}#pl:hover{background:color-mix(in srgb,currentColor 14%,transparent)}
+#pl svg{width:18px;height:18px;fill:currentColor}#hero.joue #pl .lire,#hero:not(.joue) #pl .stop{display:none}
+#row button{position:relative}
+#hero.joue #row [aria-pressed=true]{border-color:color-mix(in srgb,currentColor 28%,transparent)}
+#hero.joue #row [aria-pressed=true]::after{content:"";position:absolute;inset:auto 0 -4px;height:4px;background:currentColor;transform-origin:0 50%;animation:avance 6s linear both}
+#hero.pause #row [aria-pressed=true]::after{animation-play-state:paused}
+@keyframes avance{from{transform:scaleX(0)}to{transform:none}}
+@media(max-width:760px){#fleur{max-width:360px;margin-top:-6px}#pl{margin-top:18px}}
+@media(prefers-reduced-motion:reduce){#pl{display:none}}
+</style>
 <section id="hero">
   <div class="in duo">
     <div>
       <div id="pick"><h1>Une fleur pour quelqu’un qui <button id="who" aria-haspopup="listbox" aria-expanded="false" aria-controls="opts">traverse une période difficile</button></h1><div id="opts" role="listbox" aria-label="À qui offrez-vous la fleur ?" hidden></div></div>
       <p id="say"></p>
-      <a class="btn" id="go" href="/fleurs-apercu/protea/">Offrir la protéa</a>
+      <a class="btn" id="go" href="/fleurs-apercu/protea/">Offrir la protéa</a><button id="pl" type="button" aria-label="Arrêter le défilement des fleurs"><svg class="stop" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 2h4v14H3zM11 2h4v14h-4z"/></svg><svg class="lire" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 1.5v15L16 9z"/></svg></button>
     </div>
-    <img id="big" src="/fleurs-apercu/img/protea.webp" alt="Protéa striée imprimée en 3D" width="1000" height="1000">
+    <div id="fleur"><img id="big" data-k="protea" src="/fleurs-apercu/img/protea.webp" alt="Protéa striée imprimée en 3D" width="1000" height="1000"></div>
   </div>
   <div id="row" class="in" role="group" aria-label="Choisir une fleur"></div>
 </section>
@@ -230,15 +254,6 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),pic=k=>`/
 let qui=0,cur='protea',cart=[],draft={};
 try{cart=JSON.parse(localStorage.getItem('panier')||'[]').filter(l=>l&&l.q>0&&(l.k==='coffret'||F[l.k]&&(l.t!=='mini'||F[l.k].d[1])))}catch{}
 
-function show(k,i){
-  cur=k;const f=F[k];if(i==null)i=QUI.findIndex(q=>q[1]===k);qui=i;
-  document.documentElement.style.setProperty('--bg',f.bg);document.documentElement.style.setProperty('--fg',f.fg);
-  $('who').textContent=QUI[i][0];$('big').src=pic(k);$('big').alt=f.n+' striée, imprimée en 3D';
-  $('say').innerHTML=`<b>${f.n}. ${f.m}</b><br>${f.s}, dans une fleur imprimée en 3D qui ne fane pas.`;
-  $('go').textContent='Offrir '+f.le;$('go').href='/fleurs-apercu/'+k+'/';
-  for(const b of $('row').children){const on=b.dataset.k===k;b.setAttribute('aria-pressed',on);if(on){const w=$('row');w.scrollTo({left:b.offsetLeft-w.offsetLeft-w.clientWidth/2+44,behavior:'smooth'})}}
-  $('opts').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-selected',j===i));
-}
 $('opts').innerHTML=QUI.map((q,i)=>(i&&QUI[i-1][2]===q[2]?'':`<b role="presentation">${q[2]}</b>`)+`<button role="option" data-i="${i}">${q[0]}</button>`).join('');
 const OPT=[...$('opts').querySelectorAll('button')];
 $('row').innerHTML=K.map(k=>`<button data-k="${k}"><img src="${vig(k)}" alt="" width="66" height="66" loading="lazy">${F[k].n}</button>`).join('');
@@ -249,11 +264,54 @@ $('eco').textContent='Soit '+eu(9*P.mini-P.coffret)+' de moins que les neuf ache
 
 const menu=o=>{$('opts').hidden=!o;$('who').setAttribute('aria-expanded',o);if(o)OPT[qui].focus()};
 $('who').onclick=()=>menu($('opts').hidden);
-$('opts').onclick=e=>{const b=e.target.closest('button');if(b){show(QUI[b.dataset.i][1],+b.dataset.i);menu(false);$('who').focus()}};
+$('opts').onclick=e=>{const b=e.target.closest('button');if(b){joue(false);show(QUI[b.dataset.i][1],+b.dataset.i,true);menu(false);$('who').focus()}};
 $('opts').onkeydown=e=>{const d={ArrowDown:1,ArrowUp:-1}[e.key];if(d){e.preventDefault();const c=OPT;c[(c.indexOf(document.activeElement)+d+c.length)%c.length].focus()}};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('opts').hidden){menu(false);$('who').focus()}});
 document.addEventListener('click',e=>{if(!e.target.closest('#pick'))menu(false)});
-$('row').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.k)};
+$('row').onclick=e=>{const b=e.target.closest('button');if(b){joue(false);show(b.dataset.k,null,true)}};
+
+const HERO=$('hero'),CALME=matchMedia('(prefers-reduced-motion:reduce)');
+let tour=0;
+function texte(k,i){
+  const f=F[k];$('who').textContent=QUI[i][0];
+  $('say').innerHTML=`<b>${f.n}. ${f.m}</b><br>${f.s}, dans une fleur imprimée en 3D qui ne fane pas.`;
+  $('go').textContent='Offrir '+f.le;$('go').href='/fleurs-apercu/'+k+'/';
+}
+const image=k=>{const m=new Image(1000,1000);m.src=pic(k);m.alt=F[k].n+' striée, imprimée en 3D';return m};
+/* doux : avec l'animation. L'image est chargée avant, pour que fleur, couleur et texte partent ensemble */
+async function show(k,i,doux){
+  const f=F[k],n=++tour;if(i==null)i=QUI.findIndex(q=>q[1]===k);cur=k;qui=i;doux=doux&&!CALME.matches;
+  const vieille=$('big'),neuve=vieille.dataset.k===k?null:image(k);
+  if(doux&&neuve){await Promise.race([neuve.decode().catch(()=>{}),new Promise(r=>setTimeout(r,2500))]);if(n!==tour)return}
+  document.documentElement.style.setProperty('--bg',f.bg);document.documentElement.style.setProperty('--fg',f.fg);
+  for(const b of $('row').children){const on=b.dataset.k===k;b.setAttribute('aria-pressed',on);if(on){const w=$('row');w.scrollTo({left:b.offsetLeft-w.clientWidth/2+44,behavior:doux?'smooth':'auto'})}}
+  $('opts').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-selected',j===i));
+  if(neuve){
+    for(const o of document.querySelectorAll('#fleur .part'))o.remove();
+    neuve.id='big';neuve.dataset.k=k;vieille.before(neuve);
+    if(doux){vieille.removeAttribute('id');vieille.alt='';vieille.className='part';vieille.onanimationend=()=>vieille.remove();neuve.className='vient';neuve.onanimationend=()=>neuve.className=''}else vieille.remove();
+  }
+  if(!doux){HERO.classList.remove('change');texte(k,i);return}
+  HERO.classList.add('change');
+  setTimeout(()=>{if(n!==tour)return;const g=$('go'),l=g.offsetWidth;texte(k,i);g.animate([{width:l+'px'},{width:g.offsetWidth+'px'}],{duration:450,easing:'cubic-bezier(.2,.7,.2,1)'});HERO.classList.remove('change')},240);
+}
+/* défilement : la barre sous la fleur choisie est le minuteur, il s'arrête dès que le visiteur choisit lui-même */
+const joue=o=>{HERO.classList.toggle('joue',o&&!CALME.matches);$('pl').setAttribute('aria-label',o?'Arrêter le défilement des fleurs':'Faire défiler les fleurs')};
+let vu=true,survol=false,clavier=false;
+const etat=()=>HERO.classList.toggle('pause',document.hidden||!vu||survol||clavier||!$('opts').hidden||!!document.querySelector('dialog[open]'));
+const apres=k=>K[(K.indexOf(k)+1)%K.length];
+$('row').addEventListener('animationend',e=>{if(e.animationName==='avance'){show(apres(cur),null,true);image(apres(cur))}});
+$('row').addEventListener('pointerdown',()=>joue(false));
+$('pl').onclick=()=>{const o=!HERO.classList.contains('joue');joue(o);if(o)show(apres(cur),null,true)};
+document.addEventListener('visibilitychange',etat);
+new IntersectionObserver(l=>{vu=l[0].intersectionRatio>.35;etat()},{threshold:[0,.35,.7]}).observe($('fleur'));
+document.addEventListener('pointerover',e=>{const o=e.pointerType==='mouse'&&!!e.target.closest?.('#go,#who,#opts,#row');if(o!==survol){survol=o;etat()}});
+HERO.addEventListener('focusin',e=>{clavier=e.target.id!=='pl'&&e.target.matches(':focus-visible');etat()});HERO.addEventListener('focusout',()=>{clavier=false;etat()});
+{const o=new MutationObserver(etat);for(const d of document.querySelectorAll('dialog'))o.observe(d,{attributes:true,attributeFilter:['open']});o.observe($('opts'),{attributes:true,attributeFilter:['hidden']})}
+/* la place du texte le plus long est réservée, la page ne bouge donc pas pendant le défilement */
+function place(){const c=$('pick').parentElement;let h=0;c.style.minHeight='';for(const k of K){texte(k,QUI.findIndex(q=>q[1]===k));h=Math.max(h,c.offsetHeight)}c.style.minHeight=h+'px';texte(cur,qui)}
+let large=0;const mesure=()=>{if(innerWidth!==large){large=innerWidth;place()}};addEventListener('resize',mesure);document.fonts?.ready.then(place);
+joue(true);
 
 /* fiche d'une fleur */
 function sheet(k){
