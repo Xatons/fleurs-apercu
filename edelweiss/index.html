@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Edelweiss : « Rien ne t’arrête » | Fleurs à dire</title>
+<meta name="description" content="Une fleur pour quelqu’un qui se lance un grand défi : l’edelweiss. Fleur décorative striée, imprimée en 3D dans le Nord.">
+<link rel="icon" href="/fleurs-apercu/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Edelweiss : « Rien ne t’arrête » | Fleurs à dire">
+<meta property="og:description" content="Une fleur pour quelqu’un qui se lance un grand défi : l’edelweiss. Fleur décorative striée, imprimée en 3D dans le Nord.">
+<meta property="og:locale" content="fr_FR">
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:Syne;font-weight:700;font-display:swap;src:url(/fleurs-apercu/polices/syne-700.woff2) format("woff2")}
+@font-face{font-family:Syne;font-weight:800;font-display:swap;src:url(/fleurs-apercu/polices/syne-800.woff2) format("woff2")}
+@font-face{font-family:Figtree;font-weight:400;font-display:swap;src:url(/fleurs-apercu/polices/figtree-400.woff2) format("woff2")}
+@font-face{font-family:Figtree;font-weight:500;font-display:swap;src:url(/fleurs-apercu/polices/figtree-500.woff2) format("woff2")}
+@font-face{font-family:Figtree;font-weight:600;font-display:swap;src:url(/fleurs-apercu/polices/figtree-600.woff2) format("woff2")}
+:root{color-scheme:light;--ink:#2a0f1f;--paper:#fff;--bg:#0f5257;--fg:#ffe6dd;--t:Syne,"Trebuchet MS",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}
+h1,h2,h3{font-family:var(--t);font-weight:700;line-height:1.06;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(30px,4.6vw,50px)}
+img{max-width:100%;height:auto;display:block}
+button,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0;text-align:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.in{width:min(1240px,100%);margin-inline:auto;padding-inline:max(20px,3vw)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:26px;background:var(--b,var(--ink));color:var(--c,#fff);font-weight:600;text-decoration:none}
+.btn:hover{filter:brightness(1.12)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--bg);color:var(--fg);transition:background-color .5s,color .5s}
+header .in{display:flex;align-items:center;gap:28px;min-height:68px}
+header a{text-decoration:none;font-weight:500}header a:hover{text-decoration:underline;text-underline-offset:5px}
+#nom{font:800 23px/1 var(--t);letter-spacing:-.03em;margin-right:auto}
+#cart{min-height:44px;font-weight:600;white-space:nowrap}
+header nav{display:flex;gap:26px}
+@media(max-width:760px){header nav{display:none}}
+</style>
+<header><div class="in">
+  <a id="nom" href="/fleurs-apercu/">Fleurs à dire</a>
+  <nav aria-label="Principal"><a href="/fleurs-apercu/#collection">La collection</a><a href="/fleurs-apercu/#coffret">Le coffret</a><a href="/fleurs-apercu/#socle">Le socle</a><a href="/fleurs-apercu/#questions">Questions</a></nav>
+  <button id="cart">Panier (<span id="count">0</span>)</button>
+</div></header>
+
+<main id="top">
+<style>
+#hero{background:var(--bg);color:var(--fg);transition:background-color .5s,color .5s}
+#hero .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:center;gap:0 24px;min-height:min(640px,calc(100vh - 158px));padding-block:12px 0}
+#hero h1{font-size:clamp(32px,4.5vw,56px)}
+#who{font:inherit;letter-spacing:inherit;display:inline;border-bottom:4px solid;line-height:1.24;padding-bottom:1px}
+#who::after{content:"";display:inline-block;width:.42em;height:.42em;border:solid;border-width:0 .1em .1em 0;transform:translateY(-.18em) rotate(45deg);margin-left:.32em}
+#say{margin-top:26px;font-size:19px;max-width:34em}
+#say b{font-weight:600}
+#hero .btn{--b:var(--fg);--c:var(--bg);margin-top:26px}
+#big{width:100%;max-width:620px;margin-inline:auto;aspect-ratio:1;object-fit:contain}
+#pick{position:relative}
+#opts{position:absolute;z-index:4;left:0;top:calc(100% + 10px);width:min(420px,100%);max-height:min(340px,46vh);overflow:auto;background:#fff;color:var(--ink);border-radius:14px;padding:8px;box-shadow:0 18px 50px #0005;font:500 17px/1.3 Figtree,system-ui,sans-serif;letter-spacing:0}
+#opts button{display:block;width:100%;min-height:44px;padding:9px 14px;border-radius:8px}
+#opts b{display:block;padding:14px 14px 4px;font-size:15px;color:#7a5868}#opts button:hover,#opts [aria-selected=true]{background:#f3e9ee}
+#row{display:flex;overflow-x:auto;scrollbar-width:thin;scrollbar-color:currentColor transparent;padding-bottom:6px}
+#row button{flex:0 0 88px;scroll-snap-align:center;padding:6px 4px 14px;text-align:center;font-size:14px;font-weight:500;border-bottom:4px solid #0000}
+#row button:hover{text-decoration:underline;text-underline-offset:4px}#row [aria-pressed=true]{border-color:currentColor;font-weight:600}
+#row img{width:66px;height:66px;margin:0 auto 2px}
+@media(max-width:760px){#hero .duo{grid-template-columns:minmax(0,1fr);padding-top:26px}#big{max-width:360px;margin-top:-6px}#say{margin-top:18px;font-size:17px}#hero .btn{margin-top:18px}}
+</style>
+<section id="hero">
+  <div class="in duo">
+    <div>
+      <div id="pick"><h1>Une fleur pour quelqu’un qui <button id="who" aria-haspopup="listbox" aria-expanded="false" aria-controls="opts">traverse une période difficile</button></h1><div id="opts" role="listbox" aria-label="À qui offrez-vous la fleur ?" hidden></div></div>
+      <p id="say"></p>
+      <a class="btn" id="go" href="/fleurs-apercu/protea/">Offrir la protéa</a>
+    </div>
+    <img id="big" src="/fleurs-apercu/img/protea.webp" alt="Protéa striée imprimée en 3D" width="1000" height="1000">
+  </div>
+  <div id="row" class="in" role="group" aria-label="Choisir une fleur"></div>
+</section>
+
+<style>
+#collection{padding-top:clamp(56px,8vw,104px)}
+#collection .in p{max-width:44em;margin:14px 0 38px}
+#grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+#grid a{display:flex;flex-direction:column;text-decoration:none;background:var(--bg);color:var(--fg);padding:clamp(16px,2.4vw,34px);overflow:hidden}
+#grid h3{font-size:clamp(21px,2.9vw,38px)}
+#grid a p{font-size:clamp(15px,1.3vw,17px);margin-top:8px}
+#grid img{width:min(100%,400px);margin:auto auto -5%;transition:transform .35s}
+#grid a:hover img{transform:translateY(-10px)}
+@media(min-width:901px){#grid.r1 a:last-child{grid-column:1/-1}#grid.r2 a:last-child{grid-column:span 2}}
+#collection .in p{margin-bottom:22px}#tri{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:34px}
+#tri button{min-height:44px;padding:0 18px;border:1.5px solid var(--ink);border-radius:22px;font-weight:600}#tri [aria-pressed=true]{background:var(--ink);color:#fff}
+@media(max-width:900px){#grid{grid-template-columns:repeat(2,minmax(0,1fr))}#grid.impair a:last-child{grid-column:1/-1}}
+</style>
+<section id="collection">
+  <div class="in"><h2>À chaque fleur son message</h2><p>Le langage des fleurs change un peu selon les époques et les pays. Voici le sens que nous avons retenu pour chacune.</p><div id="tri" role="group" aria-label="Trier les fleurs"></div></div>
+  <div id="grid"></div>
+</section>
+
+<style>
+#coffret{background:#f7c843;color:#3a1406;padding-block:clamp(52px,7vw,96px) 30px;overflow:hidden}
+#coffret .top{display:flex;flex-wrap:wrap;gap:22px 60px;align-items:end;justify-content:space-between}
+#coffret p{max-width:33em;margin-top:14px}
+#line{display:flex;justify-content:center;margin-top:28px}
+#line img{flex:0 0 14.5%;width:14.5%;margin-inline:-1.6%}
+@media(max-width:760px){#line{flex-wrap:wrap}#line img{flex-basis:36%;width:36%;margin:-3% -1.6%}}
+</style>
+<section id="coffret">
+  <div class="in top"><div><h2>Les neuf minis, dans un seul coffret</h2><p>Neuf fleurs de la collection en version de poche, environ 6 cm chacune. À garder ensemble, ou à offrir une par une au bon moment.</p><p id="eco"></p></div><button class="btn" id="box" style="--b:#3a1406;--c:#ffe9ad"></button></div>
+  <div id="line" class="in" aria-hidden="true"></div>
+</section>
+
+<style>
+#socle .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center;padding-block:clamp(56px,8vw,110px)}
+#socle img{width:100%;border-radius:4px}
+#socle p{margin-top:16px;max-width:34em}#socle .tout{display:block;border-radius:0}
+#fait{background:#3a3a9e;color:#fff2d2}
+#fait .in{padding-block:clamp(52px,7vw,96px)}
+#fait dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px clamp(24px,4vw,64px);margin:34px 0 0}
+#fait dt{font:700 23px/1.15 var(--t);letter-spacing:-.01em}#fait dd{margin:10px 0 0}
+@media(max-width:760px){#socle .in,#fait dl{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="socle"><div class="in">
+  <img src="/fleurs-apercu/img/socle.webp" alt="Rose posée sur son socle aspect bois, son nom gravé sur la face avant" width="1120" height="960" loading="lazy">
+  <div><h2>Un socle aspect bois, au nom de la fleur</h2><p>Un socle fin, imprimé dans un PLA teinté bois. La fleur s’y pose sans colle. Le nom gravé sur la face inclinée est celui de la fleur : rose, tulipe, pavot.</p><p>Il va avec toutes les grandes fleurs, et s’ajoute au moment de la choisir.</p></div>
+</div><img class="tout" src="/fleurs-apercu/img/collection.webp" alt="Les vingt et une fleurs de la collection, chacune sur son socle" width="2000" height="900" loading="lazy"></section>
+<section id="fait"><div class="in">
+  <h2>Imprimées une par une, dans le Nord</h2>
+  <dl>
+    <div><dt>Dessinées ici</dt><dd>Chaque fleur est un modèle original. Les mêmes stries courent sur toutes, pour qu’elles aillent ensemble.</dd></div>
+    <div><dt>Sans peinture</dt><dd>L’imprimante dépose de fines couches de PLA, un plastique d’origine végétale. La couleur est dans la matière, elle ne s’écaille pas.</dd></div>
+    <div><dt>À la commande</dt><dd>Votre fleur est lancée quand vous la commandez. Rien n’est produit pour finir dans un stock.</dd></div>
+  </dl>
+</div></section>
+
+<style>
+#questions .in{padding-block:clamp(56px,8vw,104px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:24px 60px}
+details{border-top:1.5px solid var(--ink)}details:last-child{border-bottom:1.5px solid var(--ink)}
+summary{cursor:pointer;padding:18px 0;font-weight:600;font-size:18px}details p{padding:0 0 20px;max-width:40em}
+footer{background:var(--ink);color:#fbe3ea}
+footer .in{padding-block:44px;display:flex;flex-wrap:wrap;gap:18px 32px;align-items:baseline}
+footer b{font:800 24px var(--t);margin-right:auto}footer a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+footer p{flex-basis:100%;font-size:15px;max-width:62em}
+@media(max-width:760px){#questions .in{grid-template-columns:minmax(0,1fr)}footer b{flex-basis:100%}}
+</style>
+<section id="questions"><div class="in">
+  <h2>Avant d’offrir</h2>
+  <div>
+    <details open><summary>Est-ce que la fleur ressemble à l’image ?</summary><p>La forme et les stries sont les mêmes. Les images du site sont des vues 3D : sur la vraie fleur, on voit en plus de très fines lignes d’impression, et la teinte peut légèrement varier.</p></details>
+    <details><summary>Où la poser ?</summary><p>À l’intérieur, sur une étagère, un bureau ou une table de chevet. Le PLA se déforme à la chaleur : évitez le radiateur, la voiture en été et le plein soleil derrière une vitre.</p></details>
+    <details><summary>Comment la nettoyer ?</summary><p>Avec un pinceau doux et sec entre les pétales. Pas de lave-vaisselle ni d’eau chaude.</p></details>
+    <details><summary>Convient-elle aux enfants ?</summary><p>Non, c’est un objet de décoration et pas un jouet. Certains pétales sont pointus et de petits détails peuvent casser.</p></details>
+    <details><summary>Peut-on glisser un mot ?</summary><p>Oui. Écrivez-le en choisissant la fleur : il sera recopié sur une carte jointe au colis.</p></details>
+    <details><summary>Livraison et retours</summary><p>Les frais et les délais sont sur la page <a href="/fleurs-apercu/livraison-retours/">Livraison et retours</a>. Vous avez 14 jours après réception pour changer d’avis, directement <a href="/fleurs-apercu/renoncer/">en ligne</a>.</p></details>
+  </div>
+</div></section>
+</main>
+<footer><div class="in"><b id="nom2">Fleurs à dire</b><a href="/fleurs-apercu/renoncer/">Renoncer au contrat ici</a><a href="/fleurs-apercu/livraison-retours/">Livraison et retours</a><a href="/fleurs-apercu/conditions-de-vente/">Conditions de vente</a><a href="/fleurs-apercu/mentions-legales/">Mentions légales</a><p>Images 3D des modèles. Prix provisoires, boutique en préparation.</p></div></footer>
+
+<style>
+dialog{border:0;padding:0;color:var(--ink);background:#fff;max-width:none;max-height:none}
+dialog::backdrop{background:#1a0812b8}
+#sheet{width:min(1120px,100vw);max-height:min(820px,100dvh);background:var(--bg);color:var(--fg);border-radius:6px;overflow:auto}
+#sheet[open]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#sheet .pic{display:flex;flex-direction:column;justify-content:center;position:sticky;top:0;align-self:start;min-height:min(560px,60vh)}#sheet .pic img{aspect-ratio:1}#sheet .pic .petite{transform:scale(.62)}#leg{text-align:center;font-weight:600;padding-bottom:18px}
+#sheet form{background:#fff;color:var(--ink);padding:clamp(22px,3.4vw,46px)}
+#sheet h2{font-size:clamp(30px,4vw,46px)}
+#sheet .m{font-weight:600;font-size:19px;margin-top:8px}
+#sheet p+p{margin-top:12px}
+fieldset{border:0;padding:0;margin:24px 0 0}legend,.lab{font-weight:600;padding:0;margin-bottom:8px;display:block}
+.ch:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ch label,.ck{display:block;border:1.5px solid #cdb9c4;border-radius:10px;padding:12px 14px;cursor:pointer}
+.ch input,.ck input{accent-color:var(--ink);width:18px;height:18px;margin:0 8px 0 0;vertical-align:-3px}
+.ch label:has(:checked),.ck:has(:checked){border-color:var(--ink);background:#faf3f6}
+.ch small,.ck small{display:block;font-size:15px;margin-left:26px}
+.ck{margin-top:10px}.ck:has(:disabled){opacity:.5;cursor:default}
+textarea{width:100%;border:1.5px solid #cdb9c4;border-radius:10px;padding:12px 14px;min-height:84px;resize:vertical;background:#fff}
+#add{width:100%;margin-top:22px}
+.x{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--ink);font-size:26px;line-height:1;text-align:center;z-index:2}
+#bag{margin:0 0 0 auto;height:100dvh;width:min(460px,100vw)}#bag[open]{display:flex;flex-direction:column}
+#bag h2{font-size:30px;padding:24px 24px 16px}
+#items{flex:1;overflow:auto;padding:0 24px}
+#items li{display:grid;grid-template-columns:84px 1fr auto;gap:14px;padding:14px 0;border-top:1.5px solid #ead9e1}
+#items img{background:var(--bg);border-radius:8px;width:84px;height:84px}
+.mc{display:block;font-size:15px;margin-top:6px}.mc input{display:block;width:100%;font:inherit;font-size:16px;border:1.5px solid #cdb9c4;border-radius:8px;padding:8px 10px;margin-top:4px}.q button:disabled{opacity:.35;cursor:default}#items q{display:block;font-size:15px;overflow-wrap:anywhere}
+.q{display:flex;align-items:center;gap:4px;margin-top:4px}.q button{width:44px;height:44px;text-align:center;font-size:22px;border-radius:50%}.q button:hover{background:#f3e9ee}
+#sum{padding:18px 24px 24px;border-top:1.5px solid var(--ink)}#sum div{display:flex;justify-content:space-between;font:700 22px var(--t)}#sum .btn{width:100%;margin-top:14px}#sum p{margin-top:12px;font-size:15px}
+@media(max-width:760px){#sheet{height:100dvh}#sheet[open]{display:block}#sheet .pic{position:static;min-height:0}#sheet .pic img{width:min(280px,76%);margin:auto}}
+</style>
+<dialog id="sheet" aria-labelledby="sh"></dialog>
+<dialog id="bag" aria-labelledby="bh"><button class="x" data-close aria-label="Fermer">×</button><h2 id="bh">Votre panier</h2><ul id="items"></ul><div id="sum"></div></dialog>
+
+<script>
+{
+const REGLAGES={"nom": "Fleurs à dire", "prix": {"mini": 12, "grande": 35, "socle": 8, "coffret": 89}, "ouvert": false};
+const F={
+protea:{n:"Protéa",le:"la protéa",m:"Tiens bon.",bg:'#0f5257',fg:'#ffe6dd',s:"Le courage",d:[11.9,5.8],h:[10.5,5.0],g:'soutenir',t:"La protéa vient d’Afrique australe, où les feux de brousse reviennent souvent. Beaucoup d’espèces repartent après le passage des flammes. Elle est devenue la fleur du courage et de la résilience."},
+jonquille:{n:"Jonquille",le:"la jonquille",m:"Garde espoir.",bg:'#5a3fb0',fg:'#fff3c9',s:"L’espoir",d:[13.3,null],h:[6.8,null],g:'soutenir',t:"Elle est l’une des premières à percer après l’hiver. En France, on y voit la fleur de l’espoir et du renouveau."},
+dahlia:{n:"Dahlia",le:"le dahlia",m:"Merci d’avoir été là.",bg:'#f7a8c4',fg:'#4a0f2e',s:"La reconnaissance",d:[12.4,5.8],h:[8.4,3.9],g:'remercier',t:"Dans le langage des fleurs, le dahlia dit la reconnaissance. Pour remercier d’une aide, d’une présence, ou de beaucoup de petites choses."},
+rose:{n:"Rose",le:"la rose",m:"Je t’aime.",bg:'#74122e',fg:'#ffdadd',s:"L’amour",d:[12.3,5.7],h:[6.8,3.1],g:'aimer',t:"Celle que tout le monde comprend sans explication. La rose dit l’amour, et en rose clair, la tendresse."},
+trefle:{n:"Trèfle",le:"le trèfle",m:"Bonne chance.",bg:'#d3ec6c',fg:'#16330f',s:"La chance",d:[11.4,null],h:[4.5,null],g:'feter',t:"Un trèfle à quatre feuilles se trouve rarement, et c’est pour ça qu’on lui prête de porter chance. À offrir avant un examen, un entretien ou un grand jour."},
+lotus:{n:"Lotus",le:"le lotus",m:"Tu vas refleurir.",bg:'#1b6345',fg:'#fdebe4',s:"La renaissance",d:[13.9,5.9],h:[7.0,2.9],g:'soutenir',t:"Le lotus prend racine dans la vase, puis s’ouvre au-dessus de l’eau. En Asie, il évoque depuis longtemps la pureté et la renaissance."},
+myosotis:{n:"Myosotis",le:"le myosotis",m:"Ne m’oublie pas.",bg:'#ffb54a',fg:'#3a1c00',s:"Le souvenir et la fidélité",d:[11.9,null],h:[9.8,null],g:'aimer',t:"En anglais, il s’appelle « forget-me-not ». Le myosotis accompagne ceux qui partent, et ceux qui restent."},
+tournesol:{n:"Tournesol",le:"le tournesol",m:"Tu es mon soleil.",bg:'#1f5fc4',fg:'#fff3cf',s:"La joie et l’admiration",d:[13.6,5.7],h:[4.4,1.9],g:'feter',t:"Jeune, le tournesol suit la course du soleil. On l’offre pour dire son admiration à quelqu’un, et la joie que cette personne apporte."},
+magnolia:{n:"Magnolia",le:"le magnolia",m:"Tu as plus de force que tu ne crois.",bg:'#5b2a4f',fg:'#fbe3ea',s:"La force",d:[14.4,null],h:[7.2,null],g:'soutenir',t:"Les magnolias fleurissaient déjà avant l’arrivée des abeilles. Ils disent la force tranquille, et le respect qu’elle inspire."},
+oeillet:{n:"Œillet",le:"l’œillet",m:"Merci maman.",bg:'#ffd3e0',fg:'#5e0a28',s:"L’amour d’une mère",d:[13.2,null],h:[9.6,null],g:'remercier',t:"Aux États-Unis, l’œillet accompagne la fête des Mères depuis 1908. L’habitude est restée d’en offrir un de couleur, rose ou rouge, pour fêter sa maman."},
+campanule:{n:"Campanule",le:"la campanule",m:"Ton amitié compte.",bg:'#f4805f',fg:'#2a0a05',s:"L’amitié et la gratitude",d:[14.1,null],h:[8.6,null],g:'remercier',t:"Une petite cloche qui dit merci. On l’offre à ceux dont l’amitié est précieuse, sans attendre une occasion."},
+tulipe:{n:"Tulipe",le:"la tulipe",m:"J’ai quelque chose à te dire.",bg:'#3a3a9e',fg:'#ffedc4',s:"La déclaration",d:[10.3,5.4],h:[11.9,6.2],g:'aimer',t:"La tulipe rouge est la fleur de la déclaration : celle d’un amour sincère, souvent d’un amour qui commence."},
+anemone:{n:"Anémone",le:"l’anémone",m:"Ça va passer.",bg:'#f9dd6b',fg:'#2f1d5e',s:"La persévérance",d:[13.1,null],h:[4.6,null],g:'soutenir',t:"Son nom vient du mot grec pour le vent, et on lui prête la persévérance. Les coups de vent passent, elle reste."},
+pivoine:{n:"Pivoine",le:"la pivoine",m:"Je te souhaite du bonheur.",bg:'#c23622',fg:'#fff0f3',s:"La promesse de bonheur",d:[13.3,6.0],h:[9.9,4.3],g:'feter',t:"Ronde et généreuse, la pivoine promet le bonheur. C’est l’une des fleurs préférées des mariages, en Asie comme en Europe."},
+edelweiss:{n:"Edelweiss",le:"l’edelweiss",m:"Rien ne t’arrête.",bg:'#30407a',fg:'#eaeeff',s:"Le courage",d:[13.8,null],h:[4.5,null],g:'soutenir',t:"Il pousse en haute montagne, là où il faut monter le chercher. Autrefois, en rapporter un passait pour une preuve de courage."},
+cerisier:{n:"Cerisier",le:"la fleur de cerisier",m:"Profite de l’instant.",bg:'#3b2352',fg:'#ffdbe6',s:"La beauté de l’instant",d:[13.4,null],h:[4.9,null],g:'feter',t:"Au Japon, on se réunit chaque printemps sous les cerisiers, en fleur quelques jours seulement. Leur fleur rappelle de vivre les beaux moments pendant qu’ils sont là."},
+camelia:{n:"Camélia",le:"le camélia",m:"Je t’admire.",bg:'#cdc1f3',fg:'#3c0c26',s:"L’admiration",d:[13.1,5.9],h:[5.6,2.5],g:'feter',t:"Des pétales rangés avec une précision parfaite. Le camélia dit l’admiration, et la fierté qu’on a pour quelqu’un."},
+pensee:{n:"Pensée",le:"la pensée",m:"Je pense à toi.",bg:'#ffb9a6',fg:'#3c0f2a',s:"Le souvenir",d:[11.3,null],h:[9.0,null],g:'aimer',t:"Son nom dit tout. La pensée est la fleur du souvenir, pour quelqu’un qui vous manque."},
+marguerite:{n:"Marguerite",le:"la marguerite",m:"Reste comme tu es.",bg:'#86c8ee',fg:'#0b2b45',s:"La simplicité",d:[13.6,null],h:[4.4,null],g:'remercier',t:"Pas de grand discours : la marguerite dit la simplicité et la sincérité. Pour quelqu’un qu’on aime sans rien vouloir y changer."},
+pavot:{n:"Pavot",le:"le pavot",m:"<span style=\"white-space:nowrap\">Repose-toi</span> un peu.",bg:'#ffcfb6',fg:'#56150a',s:"Le repos et les songes",d:[12.6,5.7],h:[5.2,2.3],g:'soutenir',t:"Depuis l’Antiquité, le pavot est lié au sommeil et aux songes. Une façon douce de dire à quelqu’un de lever le pied."},
+chardon:{n:"Chardon",le:"le chardon",m:"Je veille sur toi.",bg:'#c9ecd8',fg:'#123c2a',s:"La protection",d:[10.7,null],h:[12.0,null],g:'feter',t:"C’est l’emblème de l’Écosse. La légende raconte qu’un assaillant, pieds nus dans la nuit, marcha sur un chardon : son cri réveilla le camp, qui fut sauvé. Un gardien tout trouvé pour une nouvelle maison."}
+};
+const TRI={soutenir:"Soutenir",remercier:"Remercier",aimer:"Aimer",feter:"Fêter et encourager"};
+const QUI=[["traverse une période difficile", "protea", "Soutenir"], ["a besoin d’espoir", "jonquille", "Soutenir"], ["a du chagrin", "anemone", "Soutenir"], ["prend un nouveau départ", "lotus", "Soutenir"], ["doute de ses forces", "magnolia", "Soutenir"], ["se lance un grand défi", "edelweiss", "Soutenir"], ["a besoin de souffler", "pavot", "Soutenir"], ["a été là pour moi", "dahlia", "Remercier"], ["est un ami, un vrai", "campanule", "Remercier"], ["est une maman formidable", "oeillet", "Remercier"], ["n’a rien à changer", "marguerite", "Remercier"], ["partage ma vie", "rose", "Aimer"], ["ne sait pas encore que je l’aime", "tulipe", "Aimer"], ["part loin d’ici", "myosotis", "Aimer"], ["me manque", "pensee", "Aimer"], ["me fait sourire", "tournesol", "Fêter"], ["fête son anniversaire", "tournesol", "Fêter"], ["vient de réussir", "camelia", "Fêter"], ["passe un examen", "trefle", "Fêter"], ["se marie", "pivoine", "Fêter"], ["devient parent", "pivoine", "Fêter"], ["emménage", "chardon", "Fêter"], ["court tout le temps", "cerisier", "Fêter"]];
+/* -------------------------------------------------------------- */
+const $=i=>document.getElementById(i),P=REGLAGES.prix,K=Object.keys(F),eu=n=>n.toLocaleString('fr-FR')+' €',cm=n=>n.toLocaleString('fr-FR')+' cm';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),pic=k=>`/fleurs-apercu/img/${k}.webp`,vig=k=>`/fleurs-apercu/img/petit/${k}.webp`,des=k=>eu(F[k].d[1]?P.mini:P.grande);
+let qui=0,cur='protea',cart=[],draft={};
+try{cart=JSON.parse(localStorage.getItem('panier')||'[]').filter(l=>l&&l.q>0&&(l.k==='coffret'||F[l.k]&&(l.t!=='mini'||F[l.k].d[1])))}catch{}
+
+function show(k,i){
+  cur=k;const f=F[k];if(i==null)i=QUI.findIndex(q=>q[1]===k);qui=i;
+  document.documentElement.style.setProperty('--bg',f.bg);document.documentElement.style.setProperty('--fg',f.fg);
+  $('who').textContent=QUI[i][0];$('big').src=pic(k);$('big').alt=f.n+' striée, imprimée en 3D';
+  $('say').innerHTML=`<b>${f.n}. ${f.m}</b><br>${f.s}, dans une fleur imprimée en 3D qui ne fane pas.`;
+  $('go').textContent='Offrir '+f.le;$('go').href='/fleurs-apercu/'+k+'/';
+  for(const b of $('row').children){const on=b.dataset.k===k;b.setAttribute('aria-pressed',on);if(on){const w=$('row');w.scrollTo({left:b.offsetLeft-w.offsetLeft-w.clientWidth/2+44,behavior:'smooth'})}}
+  $('opts').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-selected',j===i));
+}
+$('opts').innerHTML=QUI.map((q,i)=>(i&&QUI[i-1][2]===q[2]?'':`<b role="presentation">${q[2]}</b>`)+`<button role="option" data-i="${i}">${q[0]}</button>`).join('');
+const OPT=[...$('opts').querySelectorAll('button')];
+$('row').innerHTML=K.map(k=>`<button data-k="${k}"><img src="${vig(k)}" alt="" width="66" height="66" loading="lazy">${F[k].n}</button>`).join('');
+const grille=t=>{const L=K.filter(k=>!t||F[k].g===t);$('grid').className='r'+L.length%3+(L.length%2?' impair':'');$('grid').innerHTML=L.map(k=>`<a href="/fleurs-apercu/${k}/" style="--bg:${F[k].bg};--fg:${F[k].fg}"><h3>${F[k].m}</h3><p>${F[k].n}, ${F[k].d[1]?'dès ':''}${des(k)}</p><img src="${pic(k)}" alt="" width="1000" height="1000" loading="lazy"></a>`).join('');for(const b of $('tri').children)b.setAttribute('aria-pressed',b.dataset.t===t)};
+$('tri').innerHTML=[['','Toutes'],...Object.entries(TRI)].map(([t,n])=>`<button data-t="${t}">${n}</button>`).join('');$('tri').onclick=e=>{const b=e.target.closest('button');if(b)grille(b.dataset.t)};grille('');
+$('line').innerHTML=['lotus','rose','tournesol','protea','tulipe','dahlia','pivoine','camelia','pavot'].map(k=>`<img src="${pic('mini/'+k)}" alt="" loading="lazy">`).join('');
+$('eco').textContent='Soit '+eu(9*P.mini-P.coffret)+' de moins que les neuf achetées une par une.';$('box').textContent='Ajouter le coffret, '+eu(P.coffret);
+
+const menu=o=>{$('opts').hidden=!o;$('who').setAttribute('aria-expanded',o);if(o)OPT[qui].focus()};
+$('who').onclick=()=>menu($('opts').hidden);
+$('opts').onclick=e=>{const b=e.target.closest('button');if(b){show(QUI[b.dataset.i][1],+b.dataset.i);menu(false);$('who').focus()}};
+$('opts').onkeydown=e=>{const d={ArrowDown:1,ArrowUp:-1}[e.key];if(d){e.preventDefault();const c=OPT;c[(c.indexOf(document.activeElement)+d+c.length)%c.length].focus()}};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('opts').hidden){menu(false);$('who').focus()}});
+document.addEventListener('click',e=>{if(!e.target.closest('#pick'))menu(false)});
+$('row').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.k)};
+
+/* fiche d'une fleur */
+function sheet(k){
+  const f=F[k],s=$('sheet');show(k,QUI[qui][1]===k?qui:null);
+  s.innerHTML=`<button class="x" data-close aria-label="Fermer">×</button><div class="pic"><img id="vue" src="${pic(k)}" alt="" width="1000" height="1000"><p id="leg" role="status"></p></div>
+  <form method="dialog"><h2 id="sh">${f.n}</h2><p class="m">${f.m}</p><p>${f.t}</p>
+  <fieldset><legend>Taille</legend><div class="ch" ${f.d[1]?'':'hidden'}><label><input type="radio" name="t" value="grande" id="tg" checked>Grande<small>${cm(f.d[0])} de large, ${cm(f.h[0])} de haut<br>${eu(P.grande)}</small></label><label><input type="radio" name="t" value="mini" id="tm">Mini<small>${cm(f.d[1]||0)} de large, ${cm(f.h[1]||0)} de haut<br>${eu(P.mini)}</small></label></div>
+  ${f.d[1]?'':`<p>${cm(f.d[0])} de large, ${cm(f.h[0])} de haut, ${eu(P.grande)}</p>`}<label class="ck"><input type="checkbox" id="so">Socle aspect bois, gravé « ${f.n} »<small id="sn">Plus ${eu(P.socle)}</small></label></fieldset>
+  <fieldset><label class="lab" for="mot">Votre mot sur la carte</label><textarea id="mot" maxlength="200" placeholder="Facultatif, 200 caractères maximum"></textarea></fieldset>
+  <button class="btn" id="add" type="button"></button></form>`;
+  if(draft.k===k){$(draft.t==='mini'&&f.d[1]?'tm':'tg').checked=true;$('so').checked=draft.so;$('mot').value=draft.mot||''}else draft={k};
+  const up=()=>{const mini=$('tm').checked;$('so').disabled=mini;if(mini)$('so').checked=false;$('sn').textContent=mini?'Pour les grandes fleurs seulement':'Plus '+eu(P.socle);
+    draft={k,t:mini?'mini':'grande',so:$('so').checked,mot:$('mot').value};$('add').textContent='Ajouter au panier, '+eu(price(draft));const v=mini?'mini/'+k:draft.so?'socle/'+k:k;$('vue').src=pic(v);$('vue').className=mini?'petite':'';$('vue').alt=$('leg').textContent=f.n+(mini?', en mini':draft.so?', sur son socle':', grande taille')};
+  s.oninput=up;up();$('add').onclick=()=>{put({...draft,mot:draft.mot.trim()});draft={};versPanier()};
+  if(!s.open)s.showModal();s.scrollTop=0;
+}
+const price=l=>l.k==='coffret'?P.coffret:P[l.t]+(l.so?P.socle:0);
+function put(l){const e=cart.find(c=>c.k===l.k&&c.t===l.t&&!!c.so===!!l.so&&(c.mot||'')===(l.mot||''));e?e.q=Math.min(20,e.q+1):cart.push({...l,q:1});save()}
+function save(){cart=cart.filter(l=>l.q>0);try{localStorage.setItem('panier',JSON.stringify(cart))}catch{}draw()}
+function draw(){
+  $('count').textContent=cart.reduce((a,l)=>a+l.q,0);
+  $('items').innerHTML=cart.length?cart.map((l,i)=>{const c=l.k==='coffret',f=F[c?'dahlia':l.k];return `<li><img src="${pic(c?'dahlia':l.t==='mini'?'mini/'+l.k:l.so?'socle/'+l.k:l.k)}" alt="" style="--bg:${c?'#f7c843':f.bg}"><div><b>${c?'Coffret des neuf minis':f.n+(l.t==='mini'?', mini':', grande')}</b>${l.so?'<br>avec son socle':''}${c?`<label class="mc">Votre mot sur la carte<input maxlength="200" data-m="${i}" value="${esc(l.mot||'')}" placeholder="Facultatif"></label>`:l.mot?`<q>${esc(l.mot)}</q>`:''}<div class="q"><button data-i="${i}" data-d="-1" aria-label="En retirer un">−</button><span>${l.q}</span><button data-i="${i}" data-d="1" aria-label="En ajouter un"${l.q>=20?" disabled":""}>+</button></div></div><b>${eu(price(l)*l.q)}</b></li>`}).join(''):'<li style="display:block">Votre panier est vide. Choisissez une fleur dans la collection, elle apparaîtra ici.</li>';
+  $('sum').innerHTML=`<div><span>Total</span><span>${eu(cart.reduce((a,l)=>a+price(l)*l.q,0))}</span></div>${cart.length?'<button class="btn" id="pay">Payer par carte</button>':'<button class="btn" data-close>Voir la collection</button>'}<p id="msg" role="status">${cart.length?'Livraison ajoutée à l’étape suivante. Vous pourrez donner l’adresse de la personne à qui vous l’offrez. En payant, vous acceptez les <a href="/fleurs-apercu/conditions-de-vente/">conditions de vente</a>.':''}</p>`;
+  if($('pay'))$('pay').onclick=async()=>{const m=$('msg'),b=$('pay');b.disabled=true;m.textContent='Ouverture du paiement…';
+    try{const j={erreur:'ferme'};if(j.url){location.href=j.url;return}
+      m.textContent=j.erreur==='ferme'?'La boutique n’est pas encore ouverte. Votre panier reste enregistré sur cet appareil.':'Le paiement ne s’est pas ouvert. Vérifiez votre panier, puis réessayez.'}
+    catch{m.textContent='Pas de connexion au paiement. Vérifiez votre réseau, puis réessayez.'}b.disabled=false};
+}
+function bag(){draw();if(!$('bag').open)$('bag').showModal();if(!history.state?.b)history.pushState({b:1},'',location.href)}
+$('items').onclick=e=>{const b=e.target.closest('[data-d]');if(b){const l=cart[b.dataset.i];l.q=Math.min(20,l.q+ +b.dataset.d);save()}};
+$('items').onchange=e=>{const m=e.target.dataset.m;if(m!=null){cart[m].mot=e.target.value.trim();save()}};$('cart').onclick=bag;$('box').onclick=()=>{put({k:'coffret'});bag()};
+
+const clef=()=>location.pathname.split('/')[2],TITRE=REGLAGES.nom+', des fleurs striées qui ont quelque chose à dire';
+/* chaque fenêtre ouverte ajoute une étape à l’historique, la fermer revient à l’étape d’avant */
+function versPanier(){if(history.state?.f)history.replaceState({b:1},'','/fleurs-apercu/');else{history.replaceState(null,'','/fleurs-apercu/');history.pushState({b:1},'','/fleurs-apercu/')}route()}
+for(const d of document.querySelectorAll('dialog')){d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))d.close()});
+  d.addEventListener('close',()=>{const h=history.state;if(d.id==='sheet'&&F[clef()]&&!h?.b){if(h?.f)history.back();else{history.replaceState(null,'','/fleurs-apercu/');route()}}else if(d.id==='bag'&&h?.b)history.back()})}
+const route=()=>{const k=clef(),b=history.state?.b;
+  if(F[k]&&!b){if($('bag').open)$('bag').close();sheet(k);document.title=F[k].n+' : « '+$('sheet').querySelector('.m').textContent.replace(/\.$/,'')+' » | '+REGLAGES.nom}
+  else{if($('sheet').open)$('sheet').close();document.title=TITRE;if(b)bag();else if($('bag').open)$('bag').close()}};
+addEventListener('popstate',route);
+document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;const k=a.getAttribute('href').split('/')[2];if(F[k]){e.preventDefault();if(clef()!==k)history.pushState({f:1},'','/fleurs-apercu/'+k+'/');route()}});
+show(F[clef()]?clef():'protea',F[clef()]?null:0);draw();if(location.search==='?panier'){history.replaceState(null,'','/fleurs-apercu/');route();bag()}else{if(history.state?.b)history.replaceState(null,'',location.pathname);route()}
+}
+</script>
+</body>
+</html>
