@@ -84,14 +84,18 @@ header,#hero{transition:background-color 1s ease,color 1s ease}
 #hero .btn,#pl{vertical-align:top}
 #pl{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;margin:26px 0 0 10px;border:1.5px solid;border-radius:50%}#pl:hover{background:color-mix(in srgb,currentColor 14%,transparent)}
 #pl svg{width:18px;height:18px;fill:currentColor}#hero.joue #pl .lire,#hero:not(.joue) #pl .stop{display:none}
-#hero .duo{min-height:min(720px,calc(100vh - 68px));padding-block:12px 28px}
+#hero .duo{min-height:min(660px,calc(100vh - 148px));padding-block:12px 8px}
+#voir{display:flex;width:max-content;margin:0 auto;align-items:center;gap:12px;min-height:52px;padding:0 26px;border:1.5px solid;border-radius:26px;font-weight:600;text-decoration:none}#voir:hover{background:color-mix(in srgb,currentColor 14%,transparent)}
+#voir svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s ease}#voir:hover svg{transform:translateY(3px)}
+#hero{padding-bottom:28px}
+@media(min-width:761px){#fleur{max-width:clamp(340px,calc(100vh - 176px),620px)}}
 /* l'anneau autour du bouton pause est le minuteur du défilement */
 #pl{position:relative}#hero.joue #pl{border-color:color-mix(in srgb,currentColor 30%,transparent)}
 #pl .tour{position:absolute;inset:-1.5px;width:52px;height:52px;fill:none;stroke:currentColor;stroke-width:2.5;transform:rotate(-90deg);display:none}#hero.joue #pl .tour{display:block}
 #pl circle{stroke-dasharray:100;animation:avance 6s linear both}
 #hero.pause #pl circle{animation-play-state:paused}
 @keyframes avance{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
-@media(max-width:760px){#fleur{max-width:360px;margin-top:-6px}#pl{margin-top:18px}#hero .duo{padding-block:26px 20px}}
+@media(max-width:760px){#fleur{max-width:360px;margin-top:-6px}#pl{margin-top:18px}#hero .duo{padding-block:26px 12px}}
 /* animations réduites dans Windows, macOS ou le téléphone : un simple fondu, sans aucun mouvement */
 @media(prefers-reduced-motion:reduce){
 header,#hero,#hero #go{transition:background-color 1s ease,color 1s ease!important}
@@ -110,6 +114,7 @@ header,#hero,#hero #go{transition:background-color 1s ease,color 1s ease!importa
     </div>
     <div id="fleur"><img id="big" data-k="protea" src="/fleurs-apercu/img/protea.webp" alt="Protéa striée imprimée en 3D" width="1000" height="1000"></div>
   </div>
+  <a id="voir" href="/fleurs-apercu/#collection">La collection<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M3 9l5 5 5-5"/></svg></a>
 </section>
 
 <style>
