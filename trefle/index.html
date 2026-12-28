@@ -94,7 +94,14 @@ header,#hero{transition:background-color 1s ease,color 1s ease}
 #hero.pause #row [aria-pressed=true]::after{animation-play-state:paused}
 @keyframes avance{from{transform:scaleX(0)}to{transform:none}}
 @media(max-width:760px){#fleur{max-width:360px;margin-top:-6px}#pl{margin-top:18px}}
-@media(prefers-reduced-motion:reduce){#pl{display:none}}
+/* animations réduites dans Windows, macOS ou le téléphone : un simple fondu, sans aucun mouvement */
+@media(prefers-reduced-motion:reduce){
+header,#hero,#hero #go{transition:background-color 1s ease,color 1s ease!important}
+#fleur .vient{-webkit-mask:none;mask:none;animation:parait .9s ease both!important}#fleur .part{-webkit-mask:none;mask:none;animation:efface .9s ease .2s both!important}
+#hero :is(#who,#say){transform:none!important;transition:opacity .4s ease!important}
+#hero.joue #row [aria-pressed=true]::after{animation:avance-fixe 6s linear both!important}
+}
+@keyframes parait{from{opacity:0}}@keyframes efface{to{opacity:0}}@keyframes avance-fixe{from{opacity:.99}to{opacity:1}}
 </style>
 <section id="hero">
   <div class="in duo">
@@ -280,11 +287,11 @@ function texte(k,i){
 const image=k=>{const m=new Image(1000,1000);m.src=pic(k);m.alt=F[k].n+' striée, imprimée en 3D';return m};
 /* doux : avec l'animation. L'image est chargée avant, pour que fleur, couleur et texte partent ensemble */
 async function show(k,i,doux){
-  const f=F[k],n=++tour;if(i==null)i=QUI.findIndex(q=>q[1]===k);cur=k;qui=i;doux=doux&&!CALME.matches;
+  const f=F[k],n=++tour;if(i==null)i=QUI.findIndex(q=>q[1]===k);cur=k;qui=i;
   const vieille=$('big'),neuve=vieille.dataset.k===k?null:image(k);
   if(doux&&neuve){await Promise.race([neuve.decode().catch(()=>{}),new Promise(r=>setTimeout(r,2500))]);if(n!==tour)return}
   document.documentElement.style.setProperty('--bg',f.bg);document.documentElement.style.setProperty('--fg',f.fg);
-  for(const b of $('row').children){const on=b.dataset.k===k;b.setAttribute('aria-pressed',on);if(on){const w=$('row');w.scrollTo({left:b.offsetLeft-w.clientWidth/2+44,behavior:doux?'smooth':'auto'})}}
+  for(const b of $('row').children){const on=b.dataset.k===k;b.setAttribute('aria-pressed',on);if(on){const w=$('row');w.scrollTo({left:b.offsetLeft-w.clientWidth/2+44,behavior:doux&&!CALME.matches?'smooth':'auto'})}}
   $('opts').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-selected',j===i));
   if(neuve){
     for(const o of document.querySelectorAll('#fleur .part'))o.remove();
@@ -293,14 +300,14 @@ async function show(k,i,doux){
   }
   if(!doux){HERO.classList.remove('change');texte(k,i);return}
   HERO.classList.add('change');
-  setTimeout(()=>{if(n!==tour)return;const g=$('go'),l=g.offsetWidth;texte(k,i);g.animate([{width:l+'px'},{width:g.offsetWidth+'px'}],{duration:450,easing:'cubic-bezier(.2,.7,.2,1)'});HERO.classList.remove('change')},240);
+  setTimeout(()=>{if(n!==tour)return;const g=$('go'),l=g.offsetWidth;texte(k,i);if(!CALME.matches)g.animate([{width:l+'px'},{width:g.offsetWidth+'px'}],{duration:450,easing:'cubic-bezier(.2,.7,.2,1)'});HERO.classList.remove('change')},240);
 }
 /* défilement : la barre sous la fleur choisie est le minuteur, il s'arrête dès que le visiteur choisit lui-même */
-const joue=o=>{HERO.classList.toggle('joue',o&&!CALME.matches);$('pl').setAttribute('aria-label',o?'Arrêter le défilement des fleurs':'Faire défiler les fleurs')};
+const joue=o=>{HERO.classList.toggle('joue',o);$('pl').setAttribute('aria-label',o?'Arrêter le défilement des fleurs':'Faire défiler les fleurs')};
 let vu=true,survol=false,clavier=false;
 const etat=()=>HERO.classList.toggle('pause',document.hidden||!vu||survol||clavier||!$('opts').hidden||!!document.querySelector('dialog[open]'));
 const apres=k=>K[(K.indexOf(k)+1)%K.length];
-$('row').addEventListener('animationend',e=>{if(e.animationName==='avance'){show(apres(cur),null,true);image(apres(cur))}});
+$('row').addEventListener('animationend',e=>{if(e.animationName.startsWith('avance')){show(apres(cur),null,true);image(apres(cur))}});
 $('row').addEventListener('pointerdown',()=>joue(false));
 $('pl').onclick=()=>{const o=!HERO.classList.contains('joue');joue(o);if(o)show(apres(cur),null,true)};
 document.addEventListener('visibilitychange',etat);
