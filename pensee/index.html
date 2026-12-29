@@ -145,7 +145,7 @@ header,#hero,#hero #go{transition:background-color 1s ease,color 1s ease!importa
 @media(max-width:760px){#line{flex-wrap:wrap}#line img{flex-basis:36%;width:36%;margin:-3% -1.6%}}
 </style>
 <section id="coffret">
-  <div class="in top"><div><h2>Les neuf minis, dans un seul coffret</h2><p>Neuf fleurs de la collection en version de poche, environ 6 cm chacune. À garder ensemble, ou à offrir une par une au bon moment.</p><p id="eco"></p></div><button class="btn" id="box" style="--b:#3a1406;--c:#ffe9ad"></button></div>
+  <div class="in top"><div><h2>Les neuf minis et leurs socles, dans un seul coffret</h2><p>Neuf fleurs de la collection en version de poche, environ 6 cm chacune, avec leur socle gravé à leur nom. À garder ensemble, ou à offrir une par une au bon moment.</p><p id="eco"></p></div><button class="btn" id="box" style="--b:#3a1406;--c:#ffe9ad"></button></div>
   <div id="line" class="in" aria-hidden="true"></div>
 </section>
 
@@ -161,7 +161,7 @@ header,#hero,#hero #go{transition:background-color 1s ease,color 1s ease!importa
 </style>
 <section id="socle"><div class="in">
   <img src="/fleurs-apercu/img/socle.webp" alt="Rose posée sur son socle aspect bois, son nom gravé sur la face avant" width="1120" height="960" loading="lazy">
-  <div><h2>Un socle aspect bois, au nom de la fleur</h2><p>Un socle fin, imprimé dans un PLA teinté bois. La fleur s’y pose sans colle. Le nom gravé sur la face inclinée est celui de la fleur : rose, tulipe, pavot.</p><p>Il va avec toutes les grandes fleurs, et s’ajoute au moment de la choisir.</p></div>
+  <div><h2>Un socle aspect bois, au nom de la fleur</h2><p>Un socle fin, imprimé dans un PLA teinté bois. La fleur s’y pose sans colle. Le nom gravé sur la face inclinée est celui de la fleur : rose, tulipe, pavot.</p><p>Il existe pour les grandes fleurs, 8 €, et en petit pour les minis, 4 €. On l’ajoute au moment de choisir sa fleur.</p></div>
 </div><img class="tout" src="/fleurs-apercu/img/collection.webp" alt="Les vingt et une fleurs de la collection, chacune sur son socle" width="2000" height="900" loading="lazy"></section>
 <section id="fait"><div class="in">
   <h2>Imprimées une par une, dans le Nord</h2>
@@ -231,7 +231,7 @@ textarea{width:100%;border:1.5px solid #cdb9c4;border-radius:10px;padding:12px 1
 
 <script>
 {
-const REGLAGES={"nom": "Fleurs à dire", "prix": {"mini": 12, "grande": 35, "socle": 8, "coffret": 89}, "ouvert": false};
+const REGLAGES={"nom": "Fleurs à dire", "prix": {"mini": 12, "grande": 35, "socle": 8, "socle_mini": 4, "coffret": 89}, "ouvert": false};
 const F={
 protea:{n:"Protéa",le:"la protéa",m:"Tiens bon.",bg:'#0f5257',fg:'#ffe6dd',s:"Le courage",d:[11.9,5.8],h:[10.5,5.0],g:'soutenir',t:"La protéa vient d’Afrique australe, où les feux de brousse reviennent souvent. Beaucoup d’espèces repartent après le passage des flammes. Elle est devenue la fleur du courage et de la résilience."},
 jonquille:{n:"Jonquille",le:"la jonquille",m:"Garde espoir.",bg:'#5a3fb0',fg:'#fff3c9',s:"L’espoir",d:[13.3,null],h:[6.8,null],g:'soutenir',t:"Elle est l’une des premières à percer après l’hiver. En France, on y voit la fleur de l’espoir et du renouveau."},
@@ -267,8 +267,8 @@ $('opts').innerHTML=QUI.map((q,i)=>(i&&QUI[i-1][2]===q[2]?'':`<b role="presentat
 const OPT=[...$('opts').querySelectorAll('button')];
 const grille=t=>{const L=K.filter(k=>!t||F[k].g===t);$('grid').className='r'+L.length%3+(L.length%2?' impair':'');$('grid').innerHTML=L.map(k=>`<a href="/fleurs-apercu/${k}/" style="--bg:${F[k].bg};--fg:${F[k].fg}"><h3>${F[k].m}</h3><p>${F[k].n}, ${F[k].d[1]?'dès ':''}${des(k)}</p><img src="${pic(k)}" alt="" width="1000" height="1000" loading="lazy"></a>`).join('');for(const b of $('tri').children)b.setAttribute('aria-pressed',b.dataset.t===t)};
 $('tri').innerHTML=[['','Toutes'],...Object.entries(TRI)].map(([t,n])=>`<button data-t="${t}">${n}</button>`).join('');$('tri').onclick=e=>{const b=e.target.closest('button');if(b)grille(b.dataset.t)};grille('');
-$('line').innerHTML=['lotus','rose','tournesol','protea','tulipe','dahlia','pivoine','camelia','pavot'].map(k=>`<img src="${pic('mini/'+k)}" alt="" loading="lazy">`).join('');
-$('eco').textContent='Soit '+eu(9*P.mini-P.coffret)+' de moins que les neuf achetées une par une.';$('box').textContent='Ajouter le coffret, '+eu(P.coffret);
+$('line').innerHTML=['lotus','rose','tournesol','protea','tulipe','dahlia','pivoine','camelia','pavot'].map(k=>`<img src="${pic('mini-socle/'+k)}" alt="" loading="lazy">`).join('');
+$('eco').textContent='Soit '+eu(9*(P.mini+P.socle_mini)-P.coffret)+' de moins que les neuf minis et leurs socles achetés un par un.';$('box').textContent='Ajouter le coffret, '+eu(P.coffret);
 
 const menu=o=>{$('opts').hidden=!o;$('who').setAttribute('aria-expanded',o);if(o)OPT[qui].focus()};
 $('who').onclick=()=>menu($('opts').hidden);
@@ -329,17 +329,17 @@ function sheet(k){
   <fieldset><label class="lab" for="mot">Votre mot sur la carte</label><textarea id="mot" maxlength="200" placeholder="Facultatif, 200 caractères maximum"></textarea></fieldset>
   <button class="btn" id="add" type="button"></button></form>`;
   if(draft.k===k){$(draft.t==='mini'&&f.d[1]?'tm':'tg').checked=true;$('so').checked=draft.so;$('mot').value=draft.mot||''}else draft={k};
-  const up=()=>{const mini=$('tm').checked;$('so').disabled=mini;if(mini)$('so').checked=false;$('sn').textContent=mini?'Pour les grandes fleurs seulement':'Plus '+eu(P.socle);
-    draft={k,t:mini?'mini':'grande',so:$('so').checked,mot:$('mot').value};$('add').textContent='Ajouter au panier, '+eu(price(draft));const v=mini?'mini/'+k:draft.so?'socle/'+k:k;$('vue').src=pic(v);$('vue').className=mini?'petite':'';$('vue').alt=$('leg').textContent=f.n+(mini?', en mini':draft.so?', sur son socle':', grande taille')};
+  const up=()=>{const mini=$('tm').checked;$('sn').textContent='Plus '+eu(mini?P.socle_mini:P.socle);
+    draft={k,t:mini?'mini':'grande',so:$('so').checked,mot:$('mot').value};$('add').textContent='Ajouter au panier, '+eu(price(draft));const v=mini?(draft.so?'mini-socle/':'mini/')+k:draft.so?'socle/'+k:k;$('vue').src=pic(v);$('vue').className=mini?'petite':'';$('vue').alt=$('leg').textContent=f.n+(mini?draft.so?', en mini sur son socle':', en mini':draft.so?', sur son socle':', grande taille')};
   s.oninput=up;up();$('add').onclick=()=>{put({...draft,mot:draft.mot.trim()});draft={};versPanier()};
   if(!s.open)s.showModal();s.scrollTop=0;
 }
-const price=l=>l.k==='coffret'?P.coffret:P[l.t]+(l.so?P.socle:0);
+const price=l=>l.k==='coffret'?P.coffret:P[l.t]+(l.so?l.t==='mini'?P.socle_mini:P.socle:0);
 function put(l){const e=cart.find(c=>c.k===l.k&&c.t===l.t&&!!c.so===!!l.so&&(c.mot||'')===(l.mot||''));e?e.q=Math.min(20,e.q+1):cart.push({...l,q:1});save()}
 function save(){cart=cart.filter(l=>l.q>0);try{localStorage.setItem('panier',JSON.stringify(cart))}catch{}draw()}
 function draw(){
   $('count').textContent=cart.reduce((a,l)=>a+l.q,0);
-  $('items').innerHTML=cart.length?cart.map((l,i)=>{const c=l.k==='coffret',f=F[c?'dahlia':l.k];return `<li><img src="${pic(c?'dahlia':l.t==='mini'?'mini/'+l.k:l.so?'socle/'+l.k:l.k)}" alt="" style="--bg:${c?'#f7c843':f.bg}"><div><b>${c?'Coffret des neuf minis':f.n+(l.t==='mini'?', mini':', grande')}</b>${l.so?'<br>avec son socle':''}${c?`<label class="mc">Votre mot sur la carte<input maxlength="200" data-m="${i}" value="${esc(l.mot||'')}" placeholder="Facultatif"></label>`:l.mot?`<q>${esc(l.mot)}</q>`:''}<div class="q"><button data-i="${i}" data-d="-1" aria-label="En retirer un">−</button><span>${l.q}</span><button data-i="${i}" data-d="1" aria-label="En ajouter un"${l.q>=20?" disabled":""}>+</button></div></div><b>${eu(price(l)*l.q)}</b></li>`}).join(''):'<li style="display:block">Votre panier est vide. Choisissez une fleur dans la collection, elle apparaîtra ici.</li>';
+  $('items').innerHTML=cart.length?cart.map((l,i)=>{const c=l.k==='coffret',f=F[c?'dahlia':l.k];return `<li><img src="${pic(c?'dahlia':l.t==='mini'?(l.so?'mini-socle/':'mini/')+l.k:l.so?'socle/'+l.k:l.k)}" alt="" style="--bg:${c?'#f7c843':f.bg}"><div><b>${c?'Coffret des neuf minis avec leurs socles':f.n+(l.t==='mini'?', mini':', grande')}</b>${l.so?'<br>avec son socle':''}${c?`<label class="mc">Votre mot sur la carte<input maxlength="200" data-m="${i}" value="${esc(l.mot||'')}" placeholder="Facultatif"></label>`:l.mot?`<q>${esc(l.mot)}</q>`:''}<div class="q"><button data-i="${i}" data-d="-1" aria-label="En retirer un">−</button><span>${l.q}</span><button data-i="${i}" data-d="1" aria-label="En ajouter un"${l.q>=20?" disabled":""}>+</button></div></div><b>${eu(price(l)*l.q)}</b></li>`}).join(''):'<li style="display:block">Votre panier est vide. Choisissez une fleur dans la collection, elle apparaîtra ici.</li>';
   $('sum').innerHTML=`<div><span>Total</span><span>${eu(cart.reduce((a,l)=>a+price(l)*l.q,0))}</span></div>${cart.length?'<button class="btn" id="pay">Payer par carte</button>':'<button class="btn" data-close>Voir la collection</button>'}<p id="msg" role="status">${cart.length?'Livraison ajoutée à l’étape suivante. Vous pourrez donner l’adresse de la personne à qui vous l’offrez. En payant, vous acceptez les <a href="/fleurs-apercu/conditions-de-vente/">conditions de vente</a>.':''}</p>`;
   if($('pay'))$('pay').onclick=async()=>{const m=$('msg'),b=$('pay');b.disabled=true;m.textContent='Ouverture du paiement…';
     try{const j={erreur:'ferme'};if(j.url){location.href=j.url;return}
