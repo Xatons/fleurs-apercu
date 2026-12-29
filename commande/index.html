@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Votre commande | Fleurs à dire</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/fleurs-apercu/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Syne;font-weight:700;font-display:swap;src:url(/fleurs-apercu/polices/syne-700.woff2) format("woff2")}
+@font-face{font-family:Syne;font-weight:800;font-display:swap;src:url(/fleurs-apercu/polices/syne-800.woff2) format("woff2")}
+@font-face{font-family:Figtree;font-weight:400;font-display:swap;src:url(/fleurs-apercu/polices/figtree-400.woff2) format("woff2")}
+@font-face{font-family:Figtree;font-weight:500;font-display:swap;src:url(/fleurs-apercu/polices/figtree-500.woff2) format("woff2")}
+@font-face{font-family:Figtree;font-weight:600;font-display:swap;src:url(/fleurs-apercu/polices/figtree-600.woff2) format("woff2")}
+*{box-sizing:border-box}body{margin:0;color:#2a0f1f;font:17px/1.6 Figtree,system-ui,sans-serif}h1,h2{font-family:Syne,"Trebuchet MS",sans-serif;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}h1{font-size:clamp(32px,5vw,52px);margin:0}h2{font-size:24px;margin:38px 0 8px}p{margin:0 0 12px}a{color:inherit}
+header,footer{padding:0 max(20px,calc(50vw - 370px))}header{background:var(--bg);color:var(--fg);padding-bottom:44px}header a{display:inline-block;font:800 23px Syne,sans-serif;letter-spacing:-.03em;text-decoration:none;padding:20px 0 44px}main{max-width:780px;margin:auto;padding:34px 20px 70px}h3{margin:0 0 8px;font-size:18px}.cadre{border:2px solid #2a0f1f;border-radius:6px;padding:20px 22px;margin:14px 0}.cadre p:last-child{margin:0}label{display:block;font-weight:600;margin:16px 0 4px}input,textarea{display:block;width:100%;font:inherit;border:1.5px solid #a58b99;border-radius:8px;padding:11px 13px;color:inherit}button{font:inherit;cursor:pointer;border:0}button:disabled{opacity:.5}dl{margin:0}dt{font-weight:600}dd{margin:0 0 12px;overflow-wrap:anywhere;white-space:pre-line}[hidden]{display:none!important}mark{background:#ffe27a;padding:1px 6px;border-radius:4px}footer{background:#2a0f1f;color:#fbe3ea;padding-block:30px;display:flex;flex-wrap:wrap;gap:8px 26px}footer a{padding:8px 0}.btn{display:inline-block;background:#2a0f1f;color:#fff;font-weight:600;text-decoration:none;padding:14px 26px;border-radius:26px;margin-top:14px}:focus-visible{outline:3px solid;outline-offset:3px}
+</style><style>
+main{max-width:1120px}header,footer{padding-inline:max(20px,calc(50vw - 540px))}
+header .haut{display:flex;align-items:center;gap:22px;margin-bottom:26px}header .haut a{padding:20px 0}header .haut a:first-child{margin-right:auto}header .haut a:not(:first-child){font:500 17px Figtree,system-ui,sans-serif;letter-spacing:0}header .haut a:not(:first-child):hover{text-decoration:underline;text-underline-offset:5px}
+header p{margin:12px 0 0;max-width:36em}
+#apercu{background:#ffe27a;color:#2a0f1f;margin:0;padding:9px 20px;text-align:center;font-size:15px}
+fieldset{border:0;padding:0;margin:0 0 38px;min-width:0}legend{font:700 24px/1.1 Syne,sans-serif;letter-spacing:-.02em;padding:0;margin-bottom:6px}
+label span{font-weight:400}input:not([type=radio],[type=checkbox]){min-height:50px;font-size:17px;background:#fff}input:user-invalid{border-color:#b3261e}
+.cote{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px}.cp{grid-template-columns:minmax(0,150px) minmax(0,1fr)}
+.choix{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.choix label,.case{margin:0;border:1.5px solid #cdb9c4;border-radius:10px;padding:14px;cursor:pointer}
+.choix label:has(:checked){border-color:#2a0f1f;background:#faf3f6}.choix small{display:block;font-weight:400;font-size:15px;margin-left:28px}
+[type=radio],[type=checkbox]{display:inline-block;accent-color:#2a0f1f;width:18px;height:18px;margin:0 10px 0 0;vertical-align:-3px}
+.case{margin-top:16px;font-weight:500}.note{font-size:15px;margin:10px 0 0;color:#6b4a5a}
+.lignes{list-style:none;margin:0;padding:0}.lignes li{display:grid;grid-template-columns:72px 1fr auto;gap:14px;padding:14px 0;border-top:1.5px solid #ead9e1;line-height:1.4}.lignes img{border-radius:8px;width:72px;height:72px;object-fit:contain}.lignes q{display:block;font-size:15px;overflow-wrap:anywhere}
+.btn{min-height:52px;text-align:center}.btn:hover{filter:brightness(1.3)}.lien{background:none;color:inherit;padding:8px 0;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+.msg:empty{display:none}.msg{margin:14px 0 0;font-weight:500}
+@media(max-width:820px){main{padding-top:26px}header{padding-bottom:30px}header .haut{margin-bottom:8px}}
+@media(max-width:420px){header .haut{gap:16px}header .haut a:first-child{font-size:19px;white-space:nowrap}.choix{grid-template-columns:1fr}}
+</style>
+</head>
+<body style="--bg:#0f5257;--fg:#ffe6dd">
+<p id="apercu" hidden>Aperçu du site : rien n’est envoyé, aucun compte n’est créé.</p>
+<header><div class="haut"><a href="/fleurs-apercu/">Fleurs à dire</a><a href="/fleurs-apercu/compte/">Compte</a><a href="/fleurs-apercu/?panier">Panier</a></div><h1>Votre commande</h1><p id="sous">Chaque fleur est imprimée pour vous, après votre commande.</p></header>
+<main>
+<style>
+#page{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px clamp(30px,6vw,84px);align-items:start}
+#recap{position:sticky;top:24px;border:1.5px solid #2a0f1f;border-radius:10px;padding:24px}#recap h2{margin:0 0 14px}
+#recap dl{border-top:1.5px solid #2a0f1f;padding-top:14px;display:grid;grid-template-columns:1fr auto;gap:4px 16px}#recap dd{margin:0;text-align:right}#recap dt{font-weight:400}#recap .tot{font:700 22px Syne,sans-serif;font-variant-numeric:lining-nums;margin-top:6px}
+#recap .btn{width:100%}#recap .note{margin-top:14px}
+@media(max-width:820px){#page{grid-template-columns:minmax(0,1fr);gap:0}#recap{position:static}}
+</style>
+<div id="vide" hidden><p>Votre panier est vide. Choisissez d’abord une fleur, pour vous ou pour quelqu’un.</p><a class="btn" href="/fleurs-apercu/#collection">Voir la collection</a></div>
+<div id="page">
+<form id="f">
+  <fieldset><legend>Vous</legend><p class="note" id="qui">Pas besoin de compte pour commander. <a href="/fleurs-apercu/compte/">Déjà un compte ? Se connecter</a></p>
+    <label for="mail">E-mail <span>pour le suivi de la commande</span></label><input id="mail" name="mail" type="email" autocomplete="email" required maxlength="150">
+    <label for="nom">Prénom et nom</label><input id="nom" name="nom" autocomplete="name" required maxlength="100">
+    <label for="tel">Téléphone <span>facultatif, pour le livreur</span></label><input id="tel" name="tel" type="tel" autocomplete="tel" maxlength="20">
+  </fieldset>
+  <fieldset><legend>Livraison</legend>
+    <div class="choix"><label><input type="radio" name="chez" value="moi" checked>Chez moi<small>Pour ma déco, ou pour l’offrir moi-même</small></label><label><input type="radio" name="chez" value="autre">Chez quelqu’un<small>Le cadeau arrive directement, sans prix dans le colis</small></label></div>
+    <div id="dest" hidden><label for="pour">Prénom et nom de la personne</label><input id="pour" name="pour" autocomplete="off" maxlength="100"></div>
+    <label for="rue">Adresse</label><input id="rue" name="rue" autocomplete="address-line1" required maxlength="120" placeholder="Numéro et rue">
+    <label for="complement">Complément <span>facultatif</span></label><input id="complement" name="complement" autocomplete="address-line2" maxlength="120" placeholder="Bâtiment, étage, digicode">
+    <div class="cote cp"><div><label for="cp">Code postal</label><input id="cp" name="cp" inputmode="numeric" autocomplete="postal-code" required maxlength="5" pattern="(?!97|98)[0-9]{5}" title="Cinq chiffres, en France métropolitaine"></div><div><label for="ville">Ville</label><input id="ville" name="ville" autocomplete="address-level2" required maxlength="80"></div></div>
+    <p class="note">Nous livrons en France métropolitaine.</p>
+    <label class="case" id="gardec" hidden><input type="checkbox" name="garder" id="garder" checked>Garder cette adresse dans mon compte</label>
+  </fieldset>
+</form>
+<aside id="recap" aria-labelledby="rt"><h2 id="rt">Récapitulatif</h2><ul class="lignes" id="lignes"></ul><dl id="total"></dl>
+  <p class="note"><a href="/fleurs-apercu/?panier">Modifier le panier</a></p>
+  <button class="btn" id="payer" form="f"></button><p class="msg" id="msg" role="status"></p>
+  <p class="note">Paiement par carte sur la page sécurisée de Stripe. En payant, vous acceptez les <a href="/fleurs-apercu/conditions-de-vente/">conditions de vente</a>. Vous avez 14 jours pour changer d’avis.</p></aside>
+</div>
+<script>
+const $=i=>document.getElementById(i),B={"prix": {"mini": 12, "grande": 35, "socle": 8, "socle_mini": 4, "coffret": 99}, "livraison": null, "fleurs": {"protea": {"n": "Protéa", "bg": "#0f5257", "fg": "#ffe6dd", "mini": true}, "jonquille": {"n": "Jonquille", "bg": "#5a3fb0", "fg": "#fff3c9", "mini": false}, "dahlia": {"n": "Dahlia", "bg": "#f7a8c4", "fg": "#4a0f2e", "mini": true}, "rose": {"n": "Rose", "bg": "#74122e", "fg": "#ffdadd", "mini": true}, "trefle": {"n": "Trèfle", "bg": "#d3ec6c", "fg": "#16330f", "mini": false}, "lotus": {"n": "Lotus", "bg": "#1b6345", "fg": "#fdebe4", "mini": true}, "myosotis": {"n": "Myosotis", "bg": "#ffb54a", "fg": "#3a1c00", "mini": false}, "tournesol": {"n": "Tournesol", "bg": "#1f5fc4", "fg": "#fff3cf", "mini": true}, "magnolia": {"n": "Magnolia", "bg": "#5b2a4f", "fg": "#fbe3ea", "mini": false}, "oeillet": {"n": "Œillet", "bg": "#ffd3e0", "fg": "#5e0a28", "mini": false}, "campanule": {"n": "Campanule", "bg": "#f4805f", "fg": "#2a0a05", "mini": false}, "tulipe": {"n": "Tulipe", "bg": "#3a3a9e", "fg": "#ffedc4", "mini": true}, "anemone": {"n": "Anémone", "bg": "#f9dd6b", "fg": "#2f1d5e", "mini": false}, "pivoine": {"n": "Pivoine", "bg": "#c23622", "fg": "#fff0f3", "mini": true}, "edelweiss": {"n": "Edelweiss", "bg": "#30407a", "fg": "#eaeeff", "mini": false}, "cerisier": {"n": "Cerisier", "bg": "#3b2352", "fg": "#ffdbe6", "mini": false}, "camelia": {"n": "Camélia", "bg": "#cdc1f3", "fg": "#3c0c26", "mini": true}, "pensee": {"n": "Pensée", "bg": "#ffb9a6", "fg": "#3c0f2a", "mini": false}, "marguerite": {"n": "Marguerite", "bg": "#86c8ee", "fg": "#0b2b45", "mini": false}, "pavot": {"n": "Pavot", "bg": "#ffcfb6", "fg": "#56150a", "mini": true}, "chardon": {"n": "Chardon", "bg": "#c9ecd8", "fg": "#123c2a", "mini": false}}},P=B.prix,F=B.fleurs;
+const DEMO=true;
+const eu=n=>n.toLocaleString('fr-FR',{minimumFractionDigits:n%1?2:0})+' €',esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const pic=k=>`/fleurs-apercu/img/${k}.webp`,mini=l=>l.t==='mini',cof=l=>l.k==='coffret';
+const prix=l=>cof(l)?P.coffret:P[l.t]+(l.so?mini(l)?P.socle_mini:P.socle:0);
+const nom=l=>cof(l)?'Coffret des neuf minis':F[l.k].n+(mini(l)?', mini':', grande'),detail=l=>cof(l)?'avec leurs socles':l.so?'avec son socle':'';
+const vue=l=>pic(cof(l)?'mini-socle/dahlia':mini(l)?(l.so?'mini-socle/':'mini/')+l.k:l.so?'socle/'+l.k:l.k),fond=l=>cof(l)?'#f7c843':F[l.k].bg;
+const garde={lire:(s,c)=>{try{return JSON.parse(s.getItem(c))}catch{return null}},ecrire:(s,c,v)=>{try{v==null?s.removeItem(c):s.setItem(c,JSON.stringify(v))}catch{}}};
+const ligne=l=>`<li><img src="${vue(l)}" alt="" width="72" height="72" style="background:${fond(l)}"><div><b>${nom(l)}${l.q>1?' × '+l.q:''}</b>${detail(l)?'<br>'+detail(l):''}${l.mot?`<q>${esc(l.mot)}</q>`:''}</div><b>${eu(prix(l)*l.q)}</b></li>`;
+/* appel : parle au serveur (_worker.js). Tant que la boutique est fermée, et dans l'aperçu, une démonstration le remplace et rien ne quitte le navigateur */
+let appel;
+
+if(DEMO)appel=async(u,d)=>{
+  await new Promise(r=>setTimeout(r,350));
+  const s=sessionStorage,c=garde.lire(s,'demo');
+  if(u==='compte/code')return{ok:1};
+  if(u==='compte/entrer'){garde.ecrire(s,'demo',{mail:d.mail,nom:d.nom||''});return{ok:1}}
+  if(u==='compte/sortir'||u==='compte/supprimer'){garde.ecrire(s,'demo',null);return{ok:1}}
+  if(!c)return{erreur:'connexion'};
+  if(u==='compte/modifier'){garde.ecrire(s,'demo',{...c,...d});return{ok:1}}
+  const j=n=>Date.now()-n*864e5;
+  return{client:c,commandes:[{numero:'FD-EXEMPLE2',statut:'payee',cree:j(1),total:4300,articles:[{k:"tulipe",t:"grande",so:true,q:1,mot:"Bonne fête !"}],livraison:{nom:'Camille Exemple',ville:'Lille',cadeau:true}},{numero:'FD-EXEMPLE1',statut:'expediee',cree:j(24),total:1600,articles:[{k:'lotus',t:'mini',so:true,q:1}],livraison:{nom:c.nom||'Vous',ville:'Lille',cadeau:false}}]};
+};
+const RATE={reseau:'Pas de connexion. Vérifiez votre réseau, puis réessayez.',ferme:'La boutique n’est pas encore ouverte.',attente:'Trop de demandes. Attendez une minute, puis réessayez.',code:'Ce code n’est pas le bon, ou il a expiré.',demande:'Vérifiez les champs, puis réessayez.',envoi:'L’e-mail n’est pas parti. Réessayez dans un instant.'};
+const rate=j=>RATE[j.erreur]||'Quelque chose n’a pas marché. Réessayez.';
+if(DEMO)$('apercu').hidden=false;
+
+const panier=(garde.lire(localStorage,'panier')||[]).filter(l=>l&&l.q>0&&(cof(l)||F[l.k]&&(!mini(l)||F[l.k].mini))),f=$('f'),C=['mail','nom','tel','pour','rue','complement','cp','ville'];
+if(!panier.length){$('vide').hidden=false;$('page').hidden=true}
+else{
+  const S=document.body.style,p=panier[0];S.setProperty('--bg',fond(p));S.setProperty('--fg',cof(p)?'#3a1406':F[p.k].fg);
+  const st=panier.reduce((a,l)=>a+prix(l)*l.q,0),liv=B.livraison;
+  $('lignes').innerHTML=panier.map(ligne).join('');
+  $('total').innerHTML=`<dt>Articles</dt><dd>${eu(st)}</dd><dt>Livraison</dt><dd>${liv==null?'prix à venir':eu(liv)}</dd><dt class="tot">Total</dt><dd class="tot">${eu(st+(liv||0))}</dd>`;
+  $('payer').textContent='Payer '+eu(st+(liv||0));
+}
+const chez=()=>{const a=f.chez.value==='autre';$('dest').hidden=!a;$('pour').required=a;$('gardec').hidden=a||!moi;for(const[i,v]of[['rue','address-line1'],['complement','address-line2'],['cp','postal-code'],['ville','address-level2']])$(i).autocomplete=a?'off':v};
+let moi=null,avant='moi';const adr=['rue','complement','cp','ville'],vus={moi:{},autre:{}};
+/* chaque destination garde sa propre adresse quand on passe de l'une à l'autre */
+for(const r of f.chez)r.onchange=()=>{for(const i of adr){vus[avant][i]=$(i).value;$(i).value=vus[r.value][i]||''}avant=r.value;chez()};
+const saisie=()=>{const d=Object.fromEntries(C.map(i=>[i,$(i).value.trim()]));d.chez=f.chez.value;return d};
+const b=garde.lire(sessionStorage,'commande');if(b){for(const i of C)$(i).value=b[i]||'';f.chez.value=avant=b.chez==='autre'?'autre':'moi'}
+f.addEventListener('input',()=>garde.ecrire(sessionStorage,'commande',saisie()));chez();
+appel('compte').then(j=>{if(!j.client)return;moi=j.client;$('qui').innerHTML='Connecté avec '+esc(moi.mail)+'. <a href="/fleurs-apercu/compte/">Mon compte</a>';
+  for(const i of C)if(moi[i]&&!$(i).value&&(avant==='moi'||!adr.includes(i)))$(i).value=moi[i];for(const i of adr)vus.moi[i]||=moi[i]||'';chez()});
+f.onsubmit=async e=>{e.preventDefault();const m=$('msg'),d=saisie();$('payer').disabled=true;m.textContent='Ouverture du paiement…';
+  if(DEMO){m.innerHTML='Aperçu : ici, le client passe sur la page de paiement de Stripe. <a href="/fleurs-apercu/merci/">Voir la page d’après</a>';$('payer').disabled=false;return}
+  const j=await appel('commande',{items:panier,client:d,garder:!!moi&&d.chez==='moi'&&$('garder').checked});if(j.url){location.href=j.url;return}
+  m.textContent=j.erreur==='panier'?'Un article du panier n’est plus disponible. Modifiez le panier, puis réessayez.':rate(j);$('payer').disabled=false};
+</script>
+</main>
+<footer><a href="/fleurs-apercu/">Accueil</a><a href="/fleurs-apercu/renoncer/">Renoncer au contrat ici</a><a href="/fleurs-apercu/livraison-retours/">Livraison et retours</a><a href="/fleurs-apercu/conditions-de-vente/">Conditions de vente</a><a href="/fleurs-apercu/mentions-legales/">Mentions légales</a></footer>
+</body>
+</html>

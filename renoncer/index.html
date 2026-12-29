@@ -33,6 +33,7 @@ header,footer{padding:0 max(20px,calc(50vw - 370px))}header{background:var(--bg)
 <footer><a href="/fleurs-apercu/">Accueil</a><a href="/fleurs-apercu/renoncer/">Renoncer au contrat ici</a><a href="/fleurs-apercu/livraison-retours/">Livraison et retours</a><a href="/fleurs-apercu/conditions-de-vente/">Conditions de vente</a><a href="/fleurs-apercu/mentions-legales/">Mentions légales</a></footer>
 <script>
 const $=i=>document.getElementById(i);let d;
+const num=new URLSearchParams(location.search).get('commande');if(/^FD-[A-Z0-9]{4,12}$/.test(num||''))$('commande').value='Commande '+num;
 const etape=n=>{for(const i of [1,2,3])$('e'+i).hidden=i!==n;$('err').textContent='';scrollTo(0,0)};
 $('f').onsubmit=e=>{e.preventDefault();d=Object.fromEntries(new FormData($('f')));for(const x of document.querySelectorAll('[data-v]'))x.textContent=d[x.dataset.v];etape(2)};
 $('ret').onclick=()=>etape(1);
