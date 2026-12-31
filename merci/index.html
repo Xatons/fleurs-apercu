@@ -27,6 +27,10 @@ header,footer{padding:0 max(20px,calc(50vw - 370px))}header{background:var(--bg)
 <p>Un reçu part à l’adresse e-mail que vous avez donnée. Nous lançons l’impression, puis nous vous prévenons à l’envoi du colis.</p><p>Pour suivre votre commande, ouvrez <a href="/fleurs-apercu/compte/">votre compte</a> ou créez-en un avec le même e-mail.</p><a class="btn" href="/fleurs-apercu/#collection">Revenir à la collection</a>
 </main>
 <footer><a href="/fleurs-apercu/">Accueil</a><a href="/fleurs-apercu/renoncer/">Renoncer au contrat ici</a><a href="/fleurs-apercu/livraison-retours/">Livraison et retours</a><a href="/fleurs-apercu/conditions-de-vente/">Conditions de vente</a><a href="/fleurs-apercu/mentions-legales/">Mentions légales</a></footer>
-<script>try{localStorage.removeItem("panier");sessionStorage.removeItem("commande")}catch{}</script>
+<script>try{localStorage.removeItem("panier");sessionStorage.removeItem("commande")}catch{}
+if(location.search==='?precommande'){document.title=document.title.replace(/^[^|]+/,'Votre fleur est réservée ');document.querySelector('h1').textContent='Votre fleur est réservée';
+document.querySelector('main').innerHTML=`<p>Rien n’est débité aujourd’hui. Un e-mail de confirmation part à l’adresse que vous avez donnée.</p><p>Si 20 précommandes sont réunies d’ici le dimanche 31 janvier au soir, votre carte est débitée une seule fois, au plus tard le mardi 2 février, et nous lançons l’impression. Votre colis arrive au plus tard le samedi 13 février.</p><p>Vous connaissez quelqu’un à qui ça plairait ? Chaque précommande nous rapproche du lancement.</p><p><button class="btn" id="part">En parler autour de moi</button></p><p>Pour suivre ou annuler votre précommande, ouvrez <a href="/fleurs-apercu/compte/">votre compte</a>, ou créez-en un avec le même e-mail.</p>`;
+const b=document.getElementById('part'),u=document.querySelector('header a').href,t='Je viens de réserver une fleur imprimée en 3D chez Fleurz. Encore quelques précommandes et la première série se lance.';
+b.onclick=async()=>{try{if(navigator.share)await navigator.share({title:'Fleurz',text:t,url:u});else{await navigator.clipboard.writeText(t+' '+u);b.textContent='Lien copié'}}catch{}}}</script>
 </body>
 </html>
