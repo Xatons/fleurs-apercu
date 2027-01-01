@@ -239,7 +239,7 @@ $('pr-f').onsubmit=e=>{e.preventDefault();fermerProp();chercherPoints($('pr-q').
 D.querySelector('.pr-tri').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='pr-vue')return basculer(!D.classList.contains('carte'));filtre=b.dataset.f;for(const x of D.querySelectorAll('[data-f]'))x.setAttribute('aria-pressed',x===b);dessiner(true)};
 $('pr-ici').onclick=async()=>{const b=$('pr-ici'),c=map.getCenter();b.disabled=true;b.textContent='Recherche…';try{await ajouter({cp:'',lat:c.lat,lon:c.lng});dessiner(false)}catch{}b.disabled=false;b.textContent='Chercher ici';b.hidden=true};
 $('pr-liste').onclick=e=>{const li=e.target.closest('li');if(!li)return;if(e.target.closest('.pr-ok')){const p=points.find(p=>p.id===li.dataset.id);D.close();apresChoix(p);return}if(e.target.closest('.pr-p'))viserPoint(li.dataset.id)};
-D.addEventListener('click',e=>{if(e.target===D)D.close()});
+{let bas=false;D.addEventListener('pointerdown',e=>bas=e.target===D);D.addEventListener('click',e=>{if(bas&&e.target===D)D.close()})}
 D.addEventListener('close',()=>{document.documentElement.style.overflow=''});
 /* ouvre la fenêtre autour de l'adresse déjà saisie, s'il y en a une */
 function choisirRelais(pos,texte,apres){

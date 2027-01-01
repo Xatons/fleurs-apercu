@@ -484,7 +484,8 @@ $('nf').onsubmit=async e=>{e.preventDefault();const b=$('nf').querySelector('.bt
 const clef=()=>location.pathname.split('/')[2],TITRE=REGLAGES.nom+', des fleurs striées qui ont quelque chose à dire';
 /* chaque fenêtre ouverte ajoute une étape à l’historique, la fermer revient à l’étape d’avant */
 function versPanier(){if(history.state?.f)history.replaceState({b:1},'','/fleurs-apercu/');else{history.replaceState(null,'','/fleurs-apercu/');history.pushState({b:1},'','/fleurs-apercu/')}route()}
-for(const d of document.querySelectorAll('dialog')){d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))d.close()});
+/* fermer en touchant à côté : seulement si le geste commence et finit dehors. Une sélection de texte qui déborde du champ ne ferme rien */
+for(const d of document.querySelectorAll('dialog')){const hors=e=>{const r=d.getBoundingClientRect();return e.target===d&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)};let bas=false;d.addEventListener('pointerdown',e=>bas=hors(e));d.addEventListener('click',e=>{if(bas&&hors(e)||e.target.closest('[data-close]'))d.close()});
   d.addEventListener('close',()=>{const h=history.state;if(d.id==='sheet'&&F[clef()]&&!h?.b){if(h?.f)history.back();else{history.replaceState(null,'','/fleurs-apercu/');route()}}else if(d.id==='bag'&&h?.b)history.back()})}
 const route=()=>{const k=clef(),b=history.state?.b;
   if(F[k]&&!b){if($('bag').open)$('bag').close();sheet(k);document.title=F[k].n+' : « '+$('sheet').querySelector('.m').textContent.replace(/\.$/,'')+' » | '+REGLAGES.nom}
