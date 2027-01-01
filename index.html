@@ -136,7 +136,7 @@ header,#hero,#hero #go{transition:background-color 1s ease,color 1s ease!importa
 #precommande ol p{margin-top:8px}#precommande .sinon{margin-top:34px;max-width:46em}
 #precommande .boutons{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}#precommande .btn{--b:#fff3c9;--c:#3b2780}#precommande .btn.creux{--b:transparent;--c:#fff3c9;border:1.5px solid}
 #avance{margin-top:18px;font-size:16px}#avance b{font-weight:600}#avance a{white-space:nowrap}
-.surprix{font-size:15px;margin-top:12px}
+#avecompte{margin-top:20px}.bienvenue{background:#ffe9b8;color:#3a1c00;border-radius:10px;padding:12px 15px;margin:14px 0 0}.surprix{font-size:15px;margin-top:12px}
 @media(max-width:760px){#precommande .tetepc,#precommande ol{grid-template-columns:minmax(0,1fr)}#jardin{display:grid;grid-template-columns:repeat(10,1fr);gap:12px 6px}}
 @media(min-width:761px){#hero .duo{min-height:min(640px,calc(100vh - 210px))}}
 </style>
@@ -152,6 +152,7 @@ header,#hero,#hero #go{transition:background-color 1s ease,color 1s ease!importa
   </ol>
   <p class="sinon">Pas assez de précommandes le dimanche 31 janvier au soir ? Tout est annulé, et rien n’est débité. Vous pouvez aussi annuler la vôtre à tout moment avant le lancement.</p>
   <div class="boutons"><a class="btn" href="/fleurs-apercu/saint-valentin/#amour">Choisir ma fleur</a><button class="btn creux" id="partage" type="button">En parler autour de moi</button></div>
+  <p id="avecompte"><b>10 % sur votre première commande</b> avec un <a href="/fleurs-apercu/compte/">compte gratuit</a>.</p>
 </div></section>
 <style>
 #collection{padding-top:clamp(56px,8vw,104px)}
@@ -424,7 +425,7 @@ function save(){cart=cart.filter(l=>l.q>0);try{localStorage.setItem('panier',JSO
 function draw(){
   $('count').textContent=cart.reduce((a,l)=>a+l.q,0);
   $('items').innerHTML=cart.length?cart.map((l,i)=>{const c=l.k==='coffret',f=F[c?'dahlia':l.k];return `<li><img src="${pic(c?'dahlia':(l.t==='mini'?'mini':'')+(l.so?(l.t==='mini'?'-':'')+'socle'+(l.g?'-'+l.g:''):'')+(l.t==='mini'||l.so?'/':'')+l.k)}" alt="" style="--bg:${c?'#f7c843':f.bg}"><div><b>${c?'Coffret des neuf minis avec leurs socles':f.n+(l.t==='mini'?', mini':', grande')}</b>${l.so?'<br>avec son socle'+(GR.mots[l.g]?' « '+GR.mots[l.g]+' »':''):''}${c?`<label class="mc">Votre mot sur la carte<input maxlength="200" data-m="${i}" value="${esc(l.mot||'')}" placeholder="Facultatif"></label>`:l.mot?`<q>${esc(l.mot)}</q>`:''}<div class="q"><button data-i="${i}" data-d="-1" aria-label="En retirer un">−</button><span>${l.q}</span><button data-i="${i}" data-d="1" aria-label="En ajouter un"${l.q>=20?" disabled":""}>+</button></div></div><b>${eu(price(l)*l.q)}</b></li>`}).join(''):'<li style="display:block">Votre panier est vide. Choisissez une fleur dans la collection, elle apparaîtra ici.</li>';
-  $('sum').innerHTML=`<div><span>Total</span><span>${eu(cart.reduce((a,l)=>a+price(l)*l.q,0))}</span></div>${cart.length?'<a class="btn" href="/fleurs-apercu/commande/"><span class="pre">Précommander</span><span class="post">Commander</span></a>':'<button class="btn" data-close>Voir la collection</button>'}<p id="msg" role="status">${cart.length?'Livraison chez vous ou chez la personne de votre choix. Son prix s’ajoute à l’étape suivante.<span class="pre"> Rien n’est débité aujourd’hui.</span>':''}</p>`;
+  $('sum').innerHTML=`<div><span>Total</span><span>${eu(cart.reduce((a,l)=>a+price(l)*l.q,0))}</span></div>${cart.length?'<a class="btn" href="/fleurs-apercu/commande/"><span class="pre">Précommander</span><span class="post">Commander</span></a>':'<button class="btn" data-close>Voir la collection</button>'}<p id="msg" role="status">${cart.length?'Livraison chez vous ou chez la personne de votre choix. Son prix s’ajoute à l’étape suivante.<span class="pre"> Rien n’est débité aujourd’hui.</span>':''}</p>${cart.length?'<p class="bienvenue"><b>10 % sur votre première commande</b> avec un <a href="/fleurs-apercu/compte/?commande">compte gratuit</a>.</p>':''}`;
   }
 function bag(){draw();if(!$('bag').open)$('bag').showModal();if(!history.state?.b)history.pushState({b:1},'',location.href)}
 $('items').onclick=e=>{const b=e.target.closest('[data-d]');if(b){const l=cart[b.dataset.i];l.q=Math.min(20,l.q+ +b.dataset.d);save()}};
