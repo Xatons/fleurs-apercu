@@ -96,18 +96,18 @@ header,#hero{transition:background-color 1s ease,color 1s ease}
 /* l'anneau autour du bouton pause est le minuteur du défilement */
 #pl{position:relative}#hero.joue #pl{border-color:color-mix(in srgb,currentColor 30%,transparent)}
 #pl .tour{position:absolute;inset:-1.5px;width:52px;height:52px;fill:none;stroke:currentColor;stroke-width:2.5;transform:rotate(-90deg);display:none}#hero.joue #pl .tour{display:block}
-#pl circle{stroke-dasharray:100;animation:avance 6s linear both}
+#pl circle{stroke-dasharray:100;animation:avance 4.5s linear both}
 #hero.pause #pl circle{animation-play-state:paused}
 @keyframes avance{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
 @media(max-width:760px){#fleur{max-width:360px;margin-top:-6px}#pl{margin-top:18px}#hero .duo{padding-block:26px 12px}}
-/* animations réduites dans Windows, macOS ou le téléphone : un simple fondu, sans aucun mouvement */
+/* animations réduites dans Windows, macOS ou le téléphone : un simple fondu, sans mouvement. L'anneau du minuteur, lui, tourne partout */
 @media(prefers-reduced-motion:reduce){
 header,#hero,#hero #go{transition:background-color 1s ease,color 1s ease!important}
 #fleur .vient{-webkit-mask:none;mask:none;animation:parait .9s ease both!important}#fleur .part{-webkit-mask:none;mask:none;animation:efface .9s ease .2s both!important}
 #hero :is(#who,#say){transform:none!important;transition:opacity .4s ease!important}
-#hero #pl circle{stroke-dashoffset:0;animation:avance-fixe 6s linear both!important}
+#hero #pl circle{animation:avance 4.5s linear both!important}
 }
-@keyframes parait{from{opacity:0}}@keyframes efface{to{opacity:0}}@keyframes avance-fixe{from{opacity:.99}to{opacity:1}}
+@keyframes parait{from{opacity:0}}@keyframes efface{to{opacity:0}}
 </style>
 <section id="hero">
   <div class="in duo">
