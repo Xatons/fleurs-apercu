@@ -50,7 +50,7 @@ header nav{display:flex;gap:26px}#cpt{display:inline-flex;align-items:center;jus
 </style>
 <header><div class="in">
   <a id="nom" href="/fleurs-apercu/"><svg class="logo" viewBox="13 0 74 100" aria-hidden="true"><path d="M33.89 20.72L32.10 18.93L30.83 17.82L29.51 16.77L28.12 15.78L26.68 14.85L25.18 14.00L23.62 13.21L22.00 12.50L20.63 16.36L19.92 18.66L19.37 20.72ZM78.00 12.50L75.85 13.47L74.31 14.27L72.83 15.15L71.41 16.10L70.05 17.11L68.74 18.18L67.49 19.32L66.11 20.72L80.63 20.72L80.08 18.66L79.37 16.36ZM41.44 32.54L40.43 30.31L39.36 28.27L38.19 26.30L36.85 24.32L18.57 24.32L18.23 26.21L17.93 28.42L17.71 30.60L17.60 32.54ZM63.15 24.32L61.81 26.30L60.64 28.27L59.57 30.31L58.56 32.54L82.40 32.54L82.29 30.60L82.07 28.42L81.77 26.21L81.43 24.32ZM43.40 38.00L42.81 36.14L17.59 36.14L17.72 38.32L17.95 40.33L18.26 42.30L18.71 44.36L48.34 44.36ZM57.19 36.14L56.60 38.00L51.66 44.36L81.29 44.36L81.74 42.30L82.05 40.33L82.28 38.32L82.41 36.14ZM75.62 56.18L77.50 53.50L78.43 51.89L79.26 50.22L80.19 47.96L19.81 47.96L20.74 50.22L21.87 52.44L23.11 54.43L24.38 56.18ZM50.60 68.00L53.52 67.85L55.23 67.66L56.89 67.40L59.58 66.81L61.13 66.35L62.64 65.82L65.07 64.78L66.46 64.06L67.81 63.27L69.96 61.80L71.18 60.82L72.35 59.78L27.65 59.78L28.82 60.82L30.04 61.80L31.32 62.71L32.64 63.55L34.00 64.31L35.41 65.01L37.86 66.01L39.38 66.51L40.95 66.94L42.56 67.30L44.21 67.59L45.90 67.80L47.63 67.93ZM43.500 2H56.500A1.500 1.500 0 0 1 58 3.500V15.500A3 3 0 0 1 57.500 17.200L53.600 23.200V30.500A1.500 1.500 0 0 1 52.100 32H47.900A1.500 1.500 0 0 1 46.400 30.500V23.200L42.500 17.200A3 3 0 0 1 42 15.500V3.500A1.500 1.500 0 0 1 43.500 2ZM47 71.500H53V98H47ZM56.500 98C56.500 83.500 64.500 75.500 80 74.500C80 89.500 72 98 56.500 98Z"/></svg>Fleurz</a>
-  <nav aria-label="Principal"><a class="pre" href="/fleurs-apercu/#precommande">Précommande</a><a href="/fleurs-apercu/#collection">La collection</a><a href="/fleurs-apercu/#coffret">Le coffret</a><a href="/fleurs-apercu/#socle">Le socle</a><a href="/fleurs-apercu/#questions">Questions</a></nav>
+  <nav aria-label="Principal"><a class="pre" href="/fleurs-apercu/#precommande">Précommande</a><a href="/fleurs-apercu/#collection">La collection</a><a href="/fleurs-apercu/#trio">Les minis</a><a href="/fleurs-apercu/#socle">Le socle</a><a href="/fleurs-apercu/#questions">Questions</a></nav>
   <a id="cpt" href="/fleurs-apercu/compte/" aria-label="Mon compte"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M4 20.5c.8-4 4-6 8-6s7.2 2 8 6"/></svg><span>Compte</span></a>
   <button id="cart">Panier (<span id="count">0</span>)</button>
 </div></header>
@@ -191,6 +191,20 @@ header,#hero,#hero #go{transition:background-color 1s ease,color 1s ease!importa
 </section>
 
 <style>
+#trio{background:#86c8ee;color:#0b2b45}#trio .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:30px clamp(28px,5vw,80px);padding-block:clamp(52px,7vw,92px);align-items:center}
+#trio p{margin-top:14px;max-width:32em}#places{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px;max-width:470px}#places button{aspect-ratio:1;border-radius:14px;border:2px dashed #0b2b4577;padding:0;text-align:center;font:700 26px/1.2 var(--t);color:#0b2b45;overflow:hidden;position:relative}#places .pris{border-style:solid;border-color:transparent}#places img{width:100%;height:100%;object-fit:contain;display:block}
+#trio .ck{border-color:#0b2b4566;background:none;display:flex;gap:12px;align-items:center;margin-top:20px;cursor:pointer}#trio .ck input{width:22px;height:22px;accent-color:#0b2b45;flex:none}#trio .btn{--b:#0b2b45;--c:#e6f5ff;margin-top:20px}#trio .btn:disabled{opacity:.6}
+#minis{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}#minis button{border-radius:14px;padding:6px 6px 10px;font-weight:600;font-size:15px;line-height:1.2;text-align:center;background:#ffffff73}#minis button:hover{background:#fff}#minis img{width:100%;aspect-ratio:1;object-fit:contain;display:block}
+#avis{background:#fdf1e3}#avis .in{padding-block:clamp(52px,7vw,92px)}.lesavis{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:18px;margin-top:24px}.lesavis article{background:#fff;color:#2a0f1f;border-radius:12px;overflow:hidden;border:1.5px solid #ead9e1}.lesavis img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}.lesavis article div{padding:18px 20px}.lesavis .et{color:#b86b00;letter-spacing:2px;font-size:19px;padding:0}.lesavis p{margin:8px 0 0!important;white-space:pre-line;overflow-wrap:anywhere}.lesavis small{display:block;margin-top:12px;font-size:15px;line-height:1.45;color:#6b4a5a}.lesavis .rep{border-left:3px solid #2a0f1f;padding-left:12px;font-size:16px}#avis .tous{margin-top:22px}
+#nouvelles{background:#ffd3e0;color:#5e0a28}#nouvelles .in{padding-block:clamp(44px,6vw,76px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px clamp(28px,5vw,80px);align-items:center}#nouvelles p{margin-top:12px;max-width:32em}#nouvelles form{display:flex;flex-wrap:wrap;gap:10px;align-items:end}#nouvelles label{flex:1 1 240px;font-weight:600}#nouvelles input{display:block;width:100%;margin-top:6px;min-height:52px;font:inherit;font-weight:400;border:1.5px solid #5e0a28;border-radius:10px;padding:0 14px;background:#fff;color:#2a0f1f}#nouvelles .btn{--b:#5e0a28;--c:#ffe3ec;min-height:52px}#nouvelles .petit{font-size:15px;flex-basis:100%;margin:2px 0 0}
+@media(max-width:760px){#trio .in,#nouvelles .in{grid-template-columns:minmax(0,1fr)}#minis{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}#minis button{font-size:13px;padding:4px 2px 8px}#nouvelles .btn{width:100%}}
+</style>
+<section id="trio"><div class="in"><div><h2>Trois minis au choix</h2><p>Composez votre trio : trois fleurs différentes, ou trois fois la même. Soit 4 € de moins qu’à l’unité.</p>
+  <div id="places" aria-label="Votre trio"></div>
+  <label class="ck"><input type="checkbox" id="tso"><span>Avec leurs trois socles gravés, plus 12 €</span></label>
+  <button class="btn" id="tadd" type="button" disabled></button><p id="tmsg" role="status" style="margin-top:0"></p></div>
+  <div id="minis" aria-label="Minis à choisir"></div></div></section>
+<style>
 #socle .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center;padding-block:clamp(56px,8vw,110px)}
 #socle img{width:100%;border-radius:4px}
 #socle p{margin-top:16px;max-width:34em}#socle .tout{display:block;border-radius:0}
@@ -223,6 +237,9 @@ footer b{font:800 24px var(--t);margin-right:auto}footer a{display:inline-flex;a
 footer p{flex-basis:100%;font-size:15px;max-width:62em}
 @media(max-width:760px){#questions .in{grid-template-columns:minmax(0,1fr)}footer b{flex-basis:100%}}
 </style>
+<section id="avis" hidden><div class="in"><h2 id="atitre"></h2><div class="lesavis" id="aliste"></div><p class="tous"><a href="/fleurs-apercu/avis/">Tous les avis, et comment ils sont vérifiés</a></p></div></section>
+<section id="nouvelles"><div class="in"><div><h2>Prévenez-moi</h2><p>Les nouvelles fleurs, l’ouverture de la boutique et les dates à ne pas rater. Quelques e-mails par an, pas plus.</p></div>
+  <form id="nf"><label for="nmail">Votre e-mail<input id="nmail" type="email" autocomplete="email" required maxlength="150"></label><button class="btn">M’inscrire</button><p class="petit" id="nmsg" role="status">Votre e-mail ne sert qu’à ça. Un clic suffit pour se désinscrire.</p></form></div></section>
 <section id="questions"><div class="in">
   <h2>Avant de choisir</h2>
   <div>
@@ -272,7 +289,7 @@ textarea{width:100%;border:1.5px solid #cdb9c4;border-radius:10px;padding:12px 1
 
 <script>
 {
-const REGLAGES={"nom": "Fleurz", "prix": {"mini": 12, "grande": 35, "socle": 8, "socle_mini": 4, "coffret": 99}, "ouvert": false, "precommande": {"objectif": 20, "maximum": 25, "fin": "dimanche 31 janvier", "limite": "mardi 2 février", "livraison": "samedi 13 février", "exemple": 7}};
+const REGLAGES={"nom": "Fleurz", "prix": {"mini": 12, "grande": 35, "socle": 8, "socle_mini": 4, "coffret": 99, "trio": 32}, "ouvert": false, "precommande": {"objectif": 20, "maximum": 25, "fin": "dimanche 31 janvier", "limite": "mardi 2 février", "livraison": "samedi 13 février", "exemple": 7}};
 const F={
 protea:{n:"Protéa",le:"la protéa",m:"Tiens bon.",bg:'#0f5257',fg:'#ffe6dd',s:"Le courage",d:[11.9,5.8],h:[10.5,5.0],g:'soutenir',t:"La protéa vient d’Afrique australe, où les feux de brousse reviennent souvent. Beaucoup d’espèces repartent après le passage des flammes. Elle est devenue la fleur du courage et de la résilience."},
 jonquille:{n:"Jonquille",le:"la jonquille",m:"Garde espoir.",bg:'#5a3fb0',fg:'#fff3c9',s:"L’espoir",d:[13.3,null],h:[6.8,null],g:'soutenir',t:"Elle est l’une des premières à percer après l’hiver. En France, on y voit la fleur de l’espoir et du renouveau."},
@@ -311,7 +328,7 @@ const QUI=[["traverse une période difficile", "protea", "Soutenir"], ["a besoin
 const $=i=>document.getElementById(i),P=REGLAGES.prix,K=Object.keys(F),eu=n=>n.toLocaleString('fr-FR')+' €',cm=n=>n.toLocaleString('fr-FR')+' cm';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),pic=k=>`/fleurs-apercu/img/${k}.webp`,vig=k=>`/fleurs-apercu/img/petit/${k}.webp`,des=k=>eu(F[k].d[1]?P.mini:P.grande);
 let qui=0,cur='protea',cart=[],draft={};
-try{cart=JSON.parse(localStorage.getItem('panier')||'[]').filter(l=>l&&l.q>0&&(l.k==='coffret'||F[l.k]&&(l.t!=='mini'||F[l.k].d[1])))}catch{}
+try{cart=JSON.parse(localStorage.getItem('panier')||'[]').filter(l=>l&&l.q>0&&(l.k==='coffret'||l.k==='trio'&&Array.isArray(l.f)&&l.f.length===3&&l.f.every(k=>F[k]&&F[k].d[1])||F[l.k]&&(l.t!=='mini'||F[l.k].d[1])))}catch{}
 
 $('opts').innerHTML=QUI.map((q,i)=>(i&&QUI[i-1][2]===q[2]?'':`<b role="presentation">${q[2]}</b>`)+`<button role="option" data-i="${i}">${q[0]}</button>`).join('');
 const OPT=[...$('opts').querySelectorAll('button')];
@@ -419,17 +436,38 @@ function sheet(k){
   s.oninput=up;up();$('add').onclick=()=>{put({...draft,mot:draft.mot.trim()});draft={};versPanier()};
   if(!s.open)s.showModal();s.scrollTop=0;
 }
-const price=l=>l.k==='coffret'?P.coffret:P[l.t]+(l.so?l.t==='mini'?P.socle_mini:P.socle:0);
-function put(l){const e=cart.find(c=>c.k===l.k&&c.t===l.t&&!!c.so===!!l.so&&(c.g||'')===(l.g||'')&&(c.mot||'')===(l.mot||''));e?e.q=Math.min(20,e.q+1):cart.push({...l,q:1});save()}
+const price=l=>l.k==='coffret'?P.coffret:l.k==='trio'?P.trio+(l.so?3*P.socle_mini:0):P[l.t]+(l.so?l.t==='mini'?P.socle_mini:P.socle:0);
+function put(l){const e=cart.find(c=>c.k===l.k&&c.t===l.t&&!!c.so===!!l.so&&(c.g||'')===(l.g||'')&&String(c.f)===String(l.f)&&(c.mot||'')===(l.mot||''));e?e.q=Math.min(20,e.q+1):cart.push({...l,q:1});save()}
 function save(){cart=cart.filter(l=>l.q>0);try{localStorage.setItem('panier',JSON.stringify(cart))}catch{}draw()}
 function draw(){
   $('count').textContent=cart.reduce((a,l)=>a+l.q,0);
-  $('items').innerHTML=cart.length?cart.map((l,i)=>{const c=l.k==='coffret',f=F[c?'dahlia':l.k];return `<li><img src="${pic(c?'dahlia':(l.t==='mini'?'mini':'')+(l.so?(l.t==='mini'?'-':'')+'socle'+(l.g?'-'+l.g:''):'')+(l.t==='mini'||l.so?'/':'')+l.k)}" alt="" style="--bg:${c?'#f7c843':f.bg}"><div><b>${c?'Coffret des neuf minis avec leurs socles':f.n+(l.t==='mini'?', mini':', grande')}</b>${l.so?'<br>avec son socle'+(GR.mots[l.g]?' « '+GR.mots[l.g]+' »':''):''}${c?`<label class="mc">Votre mot sur la carte<input maxlength="200" data-m="${i}" value="${esc(l.mot||'')}" placeholder="Facultatif"></label>`:l.mot?`<q>${esc(l.mot)}</q>`:''}<div class="q"><button data-i="${i}" data-d="-1" aria-label="En retirer un">−</button><span>${l.q}</span><button data-i="${i}" data-d="1" aria-label="En ajouter un"${l.q>=20?" disabled":""}>+</button></div></div><b>${eu(price(l)*l.q)}</b></li>`}).join(''):'<li style="display:block">Votre panier est vide. Choisissez une fleur dans la collection, elle apparaîtra ici.</li>';
+  $('items').innerHTML=cart.length?cart.map((l,i)=>{const c=l.k==='coffret',t3=l.k==='trio',f=F[c?'dahlia':t3?l.f[0]:l.k];return `<li><img src="${pic(c?'dahlia':t3?(l.so?'mini-socle/':'mini/')+l.f[0]:(l.t==='mini'?'mini':'')+(l.so?(l.t==='mini'?'-':'')+'socle'+(l.g?'-'+l.g:''):'')+(l.t==='mini'||l.so?'/':'')+l.k)}" alt="" style="--bg:${c?'#f7c843':f.bg}"><div><b>${c?'Coffret des neuf minis avec leurs socles':t3?'Trio de minis':f.n+(l.t==='mini'?', mini':', grande')}</b>${t3?'<br>'+l.f.map(k=>F[k].n).join(', ')+(l.so?', avec leurs socles':''):l.so?'<br>avec son socle'+(GR.mots[l.g]?' « '+GR.mots[l.g]+' »':''):''}${c||t3?`<label class="mc">Votre mot sur la carte<input maxlength="200" data-m="${i}" value="${esc(l.mot||'')}" placeholder="Facultatif"></label>`:l.mot?`<q>${esc(l.mot)}</q>`:''}<div class="q"><button data-i="${i}" data-d="-1" aria-label="En retirer un">−</button><span>${l.q}</span><button data-i="${i}" data-d="1" aria-label="En ajouter un"${l.q>=20?" disabled":""}>+</button></div></div><b>${eu(price(l)*l.q)}</b></li>`}).join(''):'<li style="display:block">Votre panier est vide. Choisissez une fleur dans la collection, elle apparaîtra ici.</li>';
   $('sum').innerHTML=`<div><span>Total</span><span>${eu(cart.reduce((a,l)=>a+price(l)*l.q,0))}</span></div>${cart.length?'<a class="btn" href="/fleurs-apercu/commande/"><span class="pre">Précommander</span><span class="post">Commander</span></a>':'<button class="btn" data-close>Voir la collection</button>'}<p id="msg" role="status">${cart.length?'Livraison chez vous ou chez la personne de votre choix. Son prix s’ajoute à l’étape suivante.<span class="pre"> Rien n’est débité aujourd’hui.</span>':''}</p>${cart.length?'<p class="bienvenue"><b>10 % sur votre première commande</b> avec un <a href="/fleurs-apercu/compte/?commande">compte gratuit</a>.</p>':''}`;
   }
 function bag(){draw();if(!$('bag').open)$('bag').showModal();if(!history.state?.b)history.pushState({b:1},'',location.href)}
 $('items').onclick=e=>{const b=e.target.closest('[data-d]');if(b){const l=cart[b.dataset.i];l.q=Math.min(20,l.q+ +b.dataset.d);save()}};
 $('items').onchange=e=>{const m=e.target.dataset.m;if(m!=null){cart[m].mot=e.target.value.trim();save()}};$('cart').onclick=bag;$('box').onclick=()=>{put({k:'coffret'});bag()};
+/* le trio : trois places à remplir, une fleur touchée remplit la première libre, une place touchée se vide */
+const trio=[null,null,null],TM=Object.keys(F).filter(k=>F[k].d[1]);
+function voirTrio(){const so=$('tso').checked,m=trio.filter(k=>!k).length,l={k:'trio',f:trio,so};
+  $('places').innerHTML=trio.map((k,i)=>k?`<button type="button" class="pris" data-p="${i}" style="background:${F[k].bg}" aria-label="Retirer ${F[k].n}"><img src="${pic((so?'mini-socle/':'mini/')+k)}" alt=""></button>`:`<button type="button" disabled>${i+1}</button>`).join('');
+  $('tadd').disabled=!!m;$('tadd').textContent=m?`Choisissez ${m===3?'trois fleurs':m===2?'encore deux fleurs':'encore une fleur'}`:'Ajouter le trio, '+eu(price(l))}
+$('minis').innerHTML=TM.map(k=>`<button type="button" data-k="${k}"><img src="${pic('mini/'+k)}" alt="" width="200" height="200" loading="lazy">${F[k].n}</button>`).join('');
+$('minis').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const i=trio.indexOf(null);if(i<0){$('tmsg').textContent='Votre trio est complet. Touchez une fleur choisie pour la changer.';return}$('tmsg').textContent='';trio[i]=b.dataset.k;voirTrio()};
+$('places').onclick=e=>{const b=e.target.closest('[data-p]');if(b){trio[b.dataset.p]=null;$('tmsg').textContent='';voirTrio()}};
+$('tso').onchange=voirTrio;$('tadd').onclick=()=>{put({k:'trio',f:[...trio],so:$('tso').checked});trio.fill(null);voirTrio();bag()};voirTrio();
+/* avis et « Prévenez-moi » */
+/* une carte d'avis : tout ce que la loi demande y est, la date de l'avis, celle de la réception et la mention « fleur offerte » */
+const sur=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),mois=t=>new Date(t).toLocaleDateString('fr-FR',{month:'long',year:'numeric'});
+const carteAvis=(a,racine)=>`<article>${a.photo?`<img src="${racine}api/avis/photo?id=${sur(a.pid)}" alt="Photo de ${sur(a.nom)}" loading="lazy">`:''}<div><div class="et" role="img" aria-label="${a.note} sur 5">${'★★★★★'.slice(0,a.note)+'☆☆☆☆☆'.slice(a.note)}</div><p>${sur(a.texte)}</p>${a.reponse?`<p class="rep"><b>Notre réponse</b><br>${sur(a.reponse)}</p>`:''}<small><b>${sur(a.nom)}</b>, ${sur(a.fleurs)}${a.offerte?', <b>fleur offerte</b>':''}<br>Avis publié le ${new Date(a.publie).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}).replace(/^1 /,'1er ')}, fleur reçue en ${mois(a.vecu)}</small></div></article>`;
+const titreAvis=j=>j.n>=3?`${j.moyenne.toLocaleString('fr-FR',{maximumFractionDigits:1})} sur 5, ${j.n} avis de clients`:'Ce qu’ils en disent';
+
+const montrerAvis=j=>{if(!j.avis||!j.avis.length)return;$('atitre').textContent=titreAvis(j);$('aliste').innerHTML=j.avis.slice(0,6).map(a=>carteAvis(a,'/')).join('');$('avis').hidden=false};
+let enLigne=false,inscrire=async()=>({ok:1});
+
+if(!enLigne)montrerAvis({n:0,avis:[['Lotus',5,'Exemple d’avis : ici s’affichera le message d’un vrai client, avec sa photo s’il en envoie une.',0],['Rose, mini',4,'Exemple d’avis : tous les messages sont publiés, bons ou mauvais.',0],['Dahlia',5,'Exemple d’avis laissé par une personne à qui la fleur a été offerte.',1]].map(([fleurs,note,texte,offerte])=>({nom:'Exemple',fleurs,note,texte,offerte,vecu:Date.now(),publie:Date.now()}))});
+$('nf').onsubmit=async e=>{e.preventDefault();const b=$('nf').querySelector('.btn'),m=$('nmsg');b.disabled=true;const j=await inscrire($('nmail').value.trim());b.disabled=false;m.textContent=j.erreur?j.erreur==='attente'?'Trop de demandes. Réessayez dans une heure.':'Ça n’a pas marché. Vérifiez votre e-mail, puis réessayez.':enLigne?'Presque fini : ouvrez l’e-mail que nous venons de vous envoyer et confirmez.':'Aperçu : ici, le client reçoit un e-mail pour confirmer.';if(!j.erreur)$('nf').reset()};
+
 
 const clef=()=>location.pathname.split('/')[2],TITRE=REGLAGES.nom+', des fleurs striées qui ont quelque chose à dire';
 /* chaque fenêtre ouverte ajoute une étape à l’historique, la fermer revient à l’étape d’avant */
