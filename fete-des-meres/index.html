@@ -75,10 +75,10 @@ header nav{display:flex;gap:26px}#cpt{display:inline-flex;align-items:center;jus
 <style>
 /* accueil : la fleur sort à gauche, la suivante arrive de la droite. Le glissé joue aussi quand Windows ou le téléphone réduit les animations (choix de Hugo) */
 #hero{overflow-x:clip}#hero .duo>div:first-child{position:relative;z-index:2}
-header,#hero{transition:background-color .7s ease,color .7s ease}
+header,#hero{transition:background-color 1s ease,color 1s ease}
 #fleur{position:relative;width:100%;max-width:620px;margin-inline:auto;aspect-ratio:1}
 #fleur img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-#fleur .vient{animation:arrive .7s cubic-bezier(.45,0,.15,1) .07s both!important}#fleur .part{animation:sort .7s cubic-bezier(.45,0,.15,1) both!important}
+#fleur .vient{animation:arrive .85s cubic-bezier(.45,0,.15,1) .09s both!important}#fleur .part{animation:sort .85s cubic-bezier(.45,0,.15,1) both!important}
 @keyframes arrive{from{transform:translateX(var(--loin,60vw)) scale(.85)}to{transform:none}}
 @keyframes sort{from{transform:none}to{transform:translateX(-100vw) scale(.85)}}
 #who,#say{transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1)}#say{transition-delay:.08s}
@@ -91,7 +91,7 @@ header,#hero{transition:background-color .7s ease,color .7s ease}
 @media(min-width:761px){#fleur{max-width:clamp(340px,calc(100vh - 176px),620px)}}
 @media(max-width:760px){#fleur{max-width:360px;margin-top:-6px;--loin:100vw}#hero .duo{padding-block:26px 12px}}
 @media(prefers-reduced-motion:reduce){
-header,#hero,#hero #go{transition:background-color .7s ease,color .7s ease!important}
+header,#hero,#hero #go{transition:background-color 1s ease,color 1s ease!important}
 #hero :is(#who,#say){transform:none!important;transition:opacity .4s ease!important}
 }
 </style>
@@ -351,8 +351,8 @@ document.addEventListener('click',e=>{if(!e.target.closest('#pick'))menu(false)}
 
 const HERO=$('hero'),CALME=matchMedia('(prefers-reduced-motion:reduce)');
 let tour=0;
-/* le défilement : une fleur toutes les 3 s. Le compte s'arrête quand on survole le texte, qu'une fiche est ouverte ou que l'accueil n'est plus à l'écran */
-const DUREE=3000;let reste=DUREE,debut=0,minuteur=0;
+/* le défilement : une fleur toutes les 4,5 s. Le compte s'arrête quand on survole le texte, qu'une fiche est ouverte ou que l'accueil n'est plus à l'écran */
+const DUREE=4500;let reste=DUREE,debut=0,minuteur=0;
 function minuter(){clearTimeout(minuteur);if(debut)reste-=performance.now()-debut;debut=0;if(!HERO.classList.contains('joue')||HERO.classList.contains('pause'))return;reste=Math.max(reste,300);debut=performance.now();minuteur=setTimeout(()=>{debut=0;show(apres(cur),null,true);image(apres(cur))},reste)}
 function texte(k,i){
   const f=F[k];$('who').textContent=QUI[i][0];
