@@ -100,9 +100,9 @@ header,#hero,#hero #go{transition:background-color 1s ease,color 1s ease!importa
     <div>
       <div id="pick"><h1>Une fleur pour quelqu’un qui <button id="who" aria-haspopup="listbox" aria-expanded="false" aria-controls="opts">traverse une période difficile</button></h1><div id="opts" role="listbox" aria-label="Pour qui est la fleur ?" hidden></div></div>
       <p id="say"></p>
-      <a class="btn" id="go" href="/fleurs-apercu/protea/">Choisir la protéa</a><p id="avance" class="pre"></p>
+      <a class="btn" id="go" href="/fleurs-apercu/protea/">Choisir la protéa royale</a><p id="avance" class="pre"></p>
     </div>
-    <div id="fleur"><img id="big" data-k="protea" src="/fleurs-apercu/img/protea.webp" alt="Protéa striée imprimée en 3D" width="1000" height="1000"></div>
+    <div id="fleur"><img id="big" data-k="protea" src="/fleurs-apercu/img/protea.webp" alt="Protéa royale striée, imprimée en 3D" width="1000" height="1000"></div>
   </div>
   <a id="voir" href="/fleurs-apercu/#collection">La collection<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M3 9l5 5 5-5"/></svg></a>
 </section>
@@ -280,7 +280,7 @@ textarea{width:100%;border:1.5px solid #cdb9c4;border-radius:10px;padding:12px 1
 {
 const REGLAGES={"nom": "Fleurz", "prix": {"mini": 12, "grande": 35, "socle": 8, "socle_mini": 4, "texte_socle": 0, "coffret": 99, "trio": 32}, "ouvert": false, "precommande": {"objectif": 20, "maximum": 25, "fin": "dimanche 31 janvier", "limite": "mardi 2 février", "livraison": "samedi 13 février", "exemple": 7}};
 const F={
-protea:{n:"Protéa",le:"la protéa",m:"Tiens bon.",bg:'#0f5257',fg:'#ffe6dd',s:"Le courage",d:[11.9,5.8],h:[10.5,5.0],g:'soutenir',t:"La protéa vient d’Afrique australe, où les feux de brousse reviennent souvent. Beaucoup d’espèces repartent après le passage des flammes. Elle est devenue la fleur du courage et de la résilience."},
+protea:{n:"Protéa",v:"Protéa royale",le:"la protéa royale",m:"Tiens bon.",bg:'#0f5257',fg:'#ffe6dd',s:"Le courage",d:[11.9,5.8],h:[10.5,5.0],g:'soutenir',t:"La protéa royale est la fleur nationale de l’Afrique du Sud, où les feux de brousse reviennent souvent. Après les flammes, elle repart de ses bourgeons gardés sous terre. Elle est devenue la fleur du courage et de la résilience."},
 jonquille:{n:"Jonquille",le:"la jonquille",m:"Garde espoir.",bg:'#5a3fb0',fg:'#fff3c9',s:"L’espoir",d:[13.3,6.0],h:[6.8,3.1],g:'soutenir',t:"Elle est l’une des premières à percer après l’hiver. En France, on y voit la fleur de l’espoir et du renouveau."},
 dahlia:{n:"Dahlia",le:"le dahlia",m:"Merci d’avoir été là.",bg:'#f7a8c4',fg:'#4a0f2e',s:"La reconnaissance",d:[12.4,5.8],h:[8.4,3.9],g:'remercier',t:"Dans le langage des fleurs, le dahlia dit la reconnaissance. Pour remercier d’une aide, d’une présence, ou de beaucoup de petites choses."},
 rose:{n:"Rose",le:"la rose",m:"Je t’aime.",bg:'#74122e',fg:'#ffdadd',s:"L’amour",d:[12.3,5.7],h:[6.8,3.1],g:'aimer',t:"Celle que tout le monde comprend sans explication. La rose dit l’amour, et en rose clair, la tendresse."},
@@ -321,7 +321,7 @@ try{cart=JSON.parse(localStorage.getItem('panier')||'[]').filter(l=>l&&l.q>0&&(l
 
 $('opts').innerHTML=QUI.map((q,i)=>(i&&QUI[i-1][2]===q[2]?'':`<b role="presentation">${q[2]}</b>`)+`<button role="option" data-i="${i}">${q[0]}</button>`).join('');
 const OPT=[...$('opts').querySelectorAll('button')];
-const grille=t=>{const L=K.filter(k=>!t||F[k].g===t);$('grid').className='r'+L.length%3+(L.length%2?' impair':'');$('grid').innerHTML=L.map(k=>`<a href="/fleurs-apercu/${k}/" style="--bg:${F[k].bg};--fg:${F[k].fg}"><h3>${F[k].m}</h3><p>${F[k].n}, ${F[k].d[1]?'dès ':''}${des(k)}</p><img src="${pic(k)}" alt="" width="1000" height="1000" loading="lazy"></a>`).join('');for(const b of $('tri').children)b.setAttribute('aria-pressed',b.dataset.t===t)};
+const grille=t=>{const L=K.filter(k=>!t||F[k].g===t);$('grid').className='r'+L.length%3+(L.length%2?' impair':'');$('grid').innerHTML=L.map(k=>`<a href="/fleurs-apercu/${k}/" style="--bg:${F[k].bg};--fg:${F[k].fg}"><h3>${F[k].m}</h3><p>${F[k].v||F[k].n}, ${F[k].d[1]?'dès ':''}${des(k)}</p><img src="${pic(k)}" alt="" width="1000" height="1000" loading="lazy"></a>`).join('');for(const b of $('tri').children)b.setAttribute('aria-pressed',b.dataset.t===t)};
 $('tri').innerHTML=[['','Toutes'],...Object.entries(TRI)].map(([t,n])=>`<button data-t="${t}">${n}</button>`).join('');$('tri').onclick=e=>{const b=e.target.closest('button');if(b)grille(b.dataset.t)};grille('');
 $('line').innerHTML=['lotus','rose','tournesol','protea','tulipe','dahlia','pivoine','camelia','pavot'].map(k=>`<img src="${pic('mini-socle/'+k)}" alt="" loading="lazy">`).join('');
 $('eco').textContent='Soit '+eu(9*(P.mini+P.socle_mini)-P.coffret)+' de moins que les neuf minis et leurs socles achetés un par un.';$('box').textContent='Ajouter le coffret, '+eu(P.coffret);
@@ -340,10 +340,10 @@ const DUREE=4500;let reste=DUREE,debut=0,minuteur=0;
 function minuter(){clearTimeout(minuteur);if(debut)reste-=performance.now()-debut;debut=0;if(!HERO.classList.contains('joue')||HERO.classList.contains('pause'))return;reste=Math.max(reste,300);debut=performance.now();minuteur=setTimeout(()=>{debut=0;show(apres(cur),null,true);image(apres(cur))},reste)}
 function texte(k,i){
   const f=F[k];$('who').textContent=QUI[i][0];
-  $('say').innerHTML=`<b>${f.n}. ${f.m}</b><br>${f.s}, dans une fleur imprimée en 3D qui ne fane pas. Très belle chez vous, et parfaite à offrir pour changer du bouquet.`;
+  $('say').innerHTML=`<b>${f.v||f.n}. ${f.m}</b><br>${f.s}, dans une fleur imprimée en 3D qui ne fane pas. Très belle chez vous, et parfaite à offrir pour changer du bouquet.`;
   $('go').textContent='Choisir '+f.le;$('go').href='/fleurs-apercu/'+k+'/';
 }
-const image=k=>{const m=new Image(1000,1000);m.src=pic(k);m.alt=F[k].n+' striée, imprimée en 3D';return m};
+const image=k=>{const m=new Image(1000,1000);m.src=pic(k);m.alt=(F[k].v||F[k].n)+' striée, imprimée en 3D';return m};
 /* doux : avec l'animation. L'image est chargée avant, pour que fleur, couleur et texte partent ensemble */
 async function show(k,i,doux){
   const f=F[k],n=++tour;if(i==null)i=QUI.findIndex(q=>q[1]===k);cur=k;qui=i;
@@ -415,14 +415,14 @@ if(PC){
 function sheet(k){
   const f=F[k],s=$('sheet');show(k,QUI[qui][1]===k?qui:null);
   s.innerHTML=`<button class="x" data-close aria-label="Fermer">×</button><div class="pic"><div id="vb"><img id="vue" src="${pic(k)}" alt="" width="1000" height="1000"><div id="vt"></div></div><p id="leg" role="status"></p></div>
-  <form method="dialog"><h2 id="sh">${f.n}</h2><p class="m">${f.m}</p><p>${f.t}</p>
+  <form method="dialog"><h2 id="sh">${f.v||f.n}</h2><p class="m">${f.m}</p><p>${f.t}</p>
   <fieldset><legend>Taille</legend><div class="ch" ${f.d[1]?'':'hidden'}><label><input type="radio" name="t" value="grande" id="tg" checked>Grande<small>${cm(f.d[0])} de large, ${cm(f.h[0])} de haut<br>${eu(P.grande)}</small></label><label><input type="radio" name="t" value="mini" id="tm">Mini<small>${cm(f.d[1]||0)} de large, ${cm(f.h[1]||0)} de haut<br>${eu(P.mini)}</small></label></div>
   ${f.d[1]?'':`<p>${cm(f.d[0])} de large, ${cm(f.h[0])} de haut, ${eu(P.grande)}</p>`}<label class="ck"><input type="checkbox" id="so"><span>Socle aspect bois, gravé « <span id="sg">${f.n}</span> »</span><small id="sn">Plus ${eu(P.socle)}</small></label><div id="grav" hidden><div class="grav" role="radiogroup" aria-label="Texte gravé sur le socle">${[['',f.n],...(GR.fleurs.includes(k)?Object.entries(GR.mots):[]),['perso','Votre texte']].map(([v,n],i)=>`<label><input type="radio" name="g" value="${v}"${i?'':' checked'}><span>${n}</span></label>`).join('')}</div><div id="pt" hidden><div id="gros" aria-hidden="true"></div><label class="lab" for="gt">Votre texte sur le socle</label><div class="gl"><input id="gt" maxlength="30" autocomplete="off" aria-describedby="gm gr"><button type="button" id="gc" aria-label="Ajouter un cœur">♥</button></div><p id="gm" role="status"></p><p id="gr">Ce socle est fait pour vous seul : il ne peut pas être retourné. La fleur, elle, peut l’être.</p></div></div></fieldset>
   <fieldset><label class="lab" for="mot">Un mot sur une carte, si c’est un cadeau</label><textarea id="mot" maxlength="200" placeholder="Facultatif, 200 caractères maximum"></textarea></fieldset>
   <button class="btn" id="add" type="button"></button><p class="pre surprix">Précommande : rien n’est débité aujourd’hui. Votre carte l’est seulement si 20 précommandes sont réunies d’ici le dimanche 31 janvier au soir. Livraison au plus tard le samedi 13 février.</p></form>`;
   if(draft.k===k){$(draft.t==='mini'&&f.d[1]?'tm':'tg').checked=true;$('so').checked=draft.so;if(draft.g&&s.querySelector(`[name=g][value=${draft.g}]`))s.querySelector(`[name=g][value=${draft.g}]`).checked=true;$('gt').value=draft.gt||'';$('mot').value=draft.mot||''}else draft={k};
   const up=()=>{const mini=$('tm').checked;$('sn').textContent='Plus '+eu((mini?P.socle_mini:P.socle)+($('so').checked&&s.querySelector('[name=g]:checked').value==='perso'?P.texte_socle||0:0));
-    draft={k,t:mini?'mini':'grande',so:$('so').checked,g:$('so').checked&&s.querySelector('[name=g]:checked').value||'',gt:$('gt').value,mot:$('mot').value};$('grav').hidden=!draft.so;$('sg').textContent=draft.g==='perso'?'votre texte':GR.mots[draft.g]||f.n;gravureVue(k,f);$('add').textContent='Ajouter au panier, '+eu(price(draft));const v=(mini?'mini':'')+(draft.so?(mini?'-':'')+(draft.g==='perso'?'vierge':'socle'+(draft.g?'-'+draft.g:'')):'')+(mini||draft.so?'/':'')+k;$('vue').src=pic(v);$('vb').className=mini?'petite':'';$('vue').alt=$('leg').textContent=f.n+(mini?draft.so?', en mini sur son socle':', en mini':draft.so?', sur son socle':', grande taille')};
+    draft={k,t:mini?'mini':'grande',so:$('so').checked,g:$('so').checked&&s.querySelector('[name=g]:checked').value||'',gt:$('gt').value,mot:$('mot').value};$('grav').hidden=!draft.so;$('sg').textContent=draft.g==='perso'?'votre texte':GR.mots[draft.g]||f.n;gravureVue(k,f);$('add').textContent='Ajouter au panier, '+eu(price(draft));const v=(mini?'mini':'')+(draft.so?(mini?'-':'')+(draft.g==='perso'?'vierge':'socle'+(draft.g?'-'+draft.g:'')):'')+(mini||draft.so?'/':'')+k;$('vue').src=pic(v);$('vb').className=mini?'petite':'';$('vue').alt=$('leg').textContent=(f.v||f.n)+(mini?draft.so?', en mini sur son socle':', en mini':draft.so?', sur son socle':', grande taille')};
   s.oninput=up;up();for(const r of s.querySelectorAll('[name=g]'))r.onchange=()=>{if(r.value==='perso')lettres().then(()=>$('pt').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}),()=>{})};$('gc').onclick=()=>{const c=$('gt'),i=c.selectionStart??c.value.length;c.setRangeText('♥',i,c.selectionEnd??i,'end');c.focus();up()};$('add').onclick=async()=>{if(draft.so&&draft.g==='perso'){const G=await lettres(),x=G.souci(draft.gt,draft.t);if(x){$('gm').textContent=x;$('gm').className='err';$('gt').focus();return}draft.gt=G.propre(draft.gt)}else draft.gt='';put({...draft,mot:draft.mot.trim()});draft={};versPanier()};
   if(!s.open)s.showModal();s.scrollTop=0;
 }
@@ -475,7 +475,7 @@ function versPanier(){if(history.state?.f)history.replaceState({b:1},'','/fleurs
 for(const d of document.querySelectorAll('dialog')){const hors=e=>{const r=d.getBoundingClientRect();return e.target===d&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)};let bas=false;d.addEventListener('pointerdown',e=>bas=hors(e));d.addEventListener('click',e=>{if(bas&&hors(e)||e.target.closest('[data-close]'))d.close()});
   d.addEventListener('close',()=>{const h=history.state;if(d.id==='sheet'&&F[clef()]&&!h?.b){if(h?.f)history.back();else{history.replaceState(null,'','/fleurs-apercu/');route()}}else if(d.id==='bag'&&h?.b)history.back()})}
 const route=()=>{const k=clef(),b=history.state?.b;
-  if(F[k]&&!b){if($('bag').open)$('bag').close();sheet(k);document.title=F[k].n+' : « '+$('sheet').querySelector('.m').textContent.replace(/\.$/,'')+' » | '+REGLAGES.nom}
+  if(F[k]&&!b){if($('bag').open)$('bag').close();sheet(k);document.title=(F[k].v||F[k].n)+' : « '+$('sheet').querySelector('.m').textContent.replace(/\.$/,'')+' » | '+REGLAGES.nom}
   else{if($('sheet').open)$('sheet').close();document.title=TITRE;if(b)bag();else if($('bag').open)$('bag').close()}};
 addEventListener('popstate',route);
 document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;const k=a.getAttribute('href').split('/')[2];if(F[k]){e.preventDefault();if(clef()!==k)history.pushState({f:1},'','/fleurs-apercu/'+k+'/');route()}});
