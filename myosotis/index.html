@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Myosotis : « Ne m’oublie pas » | Fleurz</title>
-<meta name="description" content="Une fleur pour quelqu’un qui part loin d’ici : le myosotis. Fleur décorative striée, imprimée en 3D dans le Nord.">
+<meta name="description" content="Une fleur pour quelqu’un qui part loin d’ici : le myosotis. Fleur décorative striée, imprimée en 3D dans le Nord, en grande ou en mini.">
 <link rel="icon" href="/fleurs-apercu/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Myosotis : « Ne m’oublie pas » | Fleurz">
-<meta property="og:description" content="Une fleur pour quelqu’un qui part loin d’ici : le myosotis. Fleur décorative striée, imprimée en 3D dans le Nord.">
+<meta property="og:description" content="Une fleur pour quelqu’un qui part loin d’ici : le myosotis. Fleur décorative striée, imprimée en 3D dans le Nord, en grande ou en mini.">
 <meta property="og:locale" content="fr_FR">
 <meta name="robots" content="noindex">
 <style>
@@ -153,7 +153,7 @@ header,#hero,#hero #go{transition:background-color 1s ease,color 1s ease!importa
 @media(max-width:900px){#grid{grid-template-columns:repeat(2,minmax(0,1fr))}#grid.impair a:last-child{grid-column:1/-1}}
 </style>
 <section id="collection">
-  <div class="in"><h2>À chaque fleur son message</h2><p>À garder chez soi ou à offrir. Le langage des fleurs change un peu selon les époques et les pays. Voici le sens que nous avons retenu pour chacune.</p><div id="tri" role="group" aria-label="Trier les fleurs"></div></div>
+  <div class="in"><h2>À chaque fleur son message</h2><p>À garder chez soi ou à offrir. Le langage des fleurs change un peu selon les époques et les pays. Voici le sens que nous avons retenu pour chacune. Toutes existent en grande, 35 €, et en mini, 12 €.</p><div id="tri" role="group" aria-label="Trier les fleurs"></div></div>
   <div id="grid"></div>
 </section>
 
@@ -170,7 +170,7 @@ header,#hero,#hero #go{transition:background-color 1s ease,color 1s ease!importa
 <section id="pour" aria-label="Pour vous ou à offrir"><div style="background:#1b6345;color:#fdebe4"><h2>Très belle chez vous</h2><p>Sur une étagère, un bureau ou une table de chevet, elle met de la couleur toute l’année. Pas d’eau à changer, rien qui fane.</p><img src="/fleurs-apercu/img/socle/lotus.webp" alt="Lotus sur son socle" width="1000" height="1000" loading="lazy"></div>
 <div style="background:#74122e;color:#ffdadd"><h2>À la place d’un bouquet</h2><p>Un cadeau qui change du bouquet classique, pour un prix proche : 35 € la grande fleur, 12 € la mini. Et celle-là, on la garde.</p><img src="/fleurs-apercu/img/socle/rose.webp" alt="Rose sur son socle" width="1000" height="1000" loading="lazy"></div></section>
 <section id="coffret">
-  <div class="in top"><div><h2>Les neuf minis et leurs socles, dans un seul coffret</h2><p>Neuf fleurs de la collection en version de poche, environ 6 cm chacune, avec leur socle gravé à leur nom. À garder ensemble, ou à offrir une par une au bon moment.</p><p id="eco"></p></div><button class="btn" id="box" style="--b:#3a1406;--c:#ffe9ad"></button></div>
+  <div class="in top"><div><h2>Neuf minis et leurs socles, dans un seul coffret</h2><p>Neuf fleurs de la collection en version de poche, environ 6 cm chacune, avec leur socle gravé à leur nom. À garder ensemble, ou à offrir une par une au bon moment.</p><p id="eco"></p></div><button class="btn" id="box" style="--b:#3a1406;--c:#ffe9ad"></button></div>
   <div id="line" class="in" aria-hidden="true"></div>
 </section>
 
@@ -279,26 +279,26 @@ textarea{width:100%;border:1.5px solid #cdb9c4;border-radius:10px;padding:12px 1
 const REGLAGES={"nom": "Fleurz", "prix": {"mini": 12, "grande": 35, "socle": 8, "socle_mini": 4, "texte_socle": 0, "coffret": 99, "trio": 32}, "ouvert": false, "precommande": {"objectif": 20, "maximum": 25, "fin": "dimanche 31 janvier", "limite": "mardi 2 février", "livraison": "samedi 13 février", "exemple": 7}};
 const F={
 protea:{n:"Protéa",le:"la protéa",m:"Tiens bon.",bg:'#0f5257',fg:'#ffe6dd',s:"Le courage",d:[11.9,5.8],h:[10.5,5.0],g:'soutenir',t:"La protéa vient d’Afrique australe, où les feux de brousse reviennent souvent. Beaucoup d’espèces repartent après le passage des flammes. Elle est devenue la fleur du courage et de la résilience."},
-jonquille:{n:"Jonquille",le:"la jonquille",m:"Garde espoir.",bg:'#5a3fb0',fg:'#fff3c9',s:"L’espoir",d:[13.3,null],h:[6.8,null],g:'soutenir',t:"Elle est l’une des premières à percer après l’hiver. En France, on y voit la fleur de l’espoir et du renouveau."},
+jonquille:{n:"Jonquille",le:"la jonquille",m:"Garde espoir.",bg:'#5a3fb0',fg:'#fff3c9',s:"L’espoir",d:[13.3,6.0],h:[6.8,3.1],g:'soutenir',t:"Elle est l’une des premières à percer après l’hiver. En France, on y voit la fleur de l’espoir et du renouveau."},
 dahlia:{n:"Dahlia",le:"le dahlia",m:"Merci d’avoir été là.",bg:'#f7a8c4',fg:'#4a0f2e',s:"La reconnaissance",d:[12.4,5.8],h:[8.4,3.9],g:'remercier',t:"Dans le langage des fleurs, le dahlia dit la reconnaissance. Pour remercier d’une aide, d’une présence, ou de beaucoup de petites choses."},
 rose:{n:"Rose",le:"la rose",m:"Je t’aime.",bg:'#74122e',fg:'#ffdadd',s:"L’amour",d:[12.3,5.7],h:[6.8,3.1],g:'aimer',t:"Celle que tout le monde comprend sans explication. La rose dit l’amour, et en rose clair, la tendresse."},
-trefle:{n:"Trèfle",le:"le trèfle",m:"Bonne chance.",bg:'#d3ec6c',fg:'#16330f',s:"La chance",d:[11.4,null],h:[4.5,null],g:'feter',t:"Un trèfle à quatre feuilles se trouve rarement, et c’est pour ça qu’on lui prête de porter chance. À offrir avant un examen, un entretien ou un grand jour."},
+trefle:{n:"Trèfle",le:"le trèfle",m:"Bonne chance.",bg:'#d3ec6c',fg:'#16330f',s:"La chance",d:[11.4,5.6],h:[4.5,2.2],g:'feter',t:"Un trèfle à quatre feuilles se trouve rarement, et c’est pour ça qu’on lui prête de porter chance. À offrir avant un examen, un entretien ou un grand jour."},
 lotus:{n:"Lotus",le:"le lotus",m:"Tu vas refleurir.",bg:'#1b6345',fg:'#fdebe4',s:"La renaissance",d:[13.9,5.9],h:[7.0,2.9],g:'soutenir',t:"Le lotus prend racine dans la vase, puis s’ouvre au-dessus de l’eau. En Asie, il évoque depuis longtemps la pureté et la renaissance."},
-myosotis:{n:"Myosotis",le:"le myosotis",m:"Ne m’oublie pas.",bg:'#ffb54a',fg:'#3a1c00',s:"Le souvenir et la fidélité",d:[11.9,null],h:[9.8,null],g:'aimer',t:"En anglais, il s’appelle « forget-me-not ». Le myosotis accompagne ceux qui partent, et ceux qui restent."},
+myosotis:{n:"Myosotis",le:"le myosotis",m:"Ne m’oublie pas.",bg:'#ffb54a',fg:'#3a1c00',s:"Le souvenir et la fidélité",d:[11.9,6.0],h:[9.8,4.7],g:'aimer',t:"En anglais, il s’appelle « forget-me-not ». Le myosotis accompagne ceux qui partent, et ceux qui restent."},
 tournesol:{n:"Tournesol",le:"le tournesol",m:"Tu es mon soleil.",bg:'#1f5fc4',fg:'#fff3cf',s:"La joie et l’admiration",d:[13.6,5.7],h:[4.4,1.9],g:'feter',t:"Jeune, le tournesol suit la course du soleil. On l’offre pour dire son admiration à quelqu’un, et la joie que cette personne apporte."},
-magnolia:{n:"Magnolia",le:"le magnolia",m:"Tu as plus de force que tu ne crois.",bg:'#5b2a4f',fg:'#fbe3ea',s:"La force",d:[14.4,null],h:[7.2,null],g:'soutenir',t:"Les magnolias fleurissaient déjà avant l’arrivée des abeilles. Ils disent la force tranquille, et le respect qu’elle inspire."},
+magnolia:{n:"Magnolia",le:"le magnolia",m:"Tu as plus de force que tu ne crois.",bg:'#5b2a4f',fg:'#fbe3ea',s:"La force",d:[14.4,6.1],h:[7.2,3.0],g:'soutenir',t:"Les magnolias fleurissaient déjà avant l’arrivée des abeilles. Ils disent la force tranquille, et le respect qu’elle inspire."},
 oeillet:{n:"Œillet",le:"l’œillet",m:"Merci maman.",bg:'#ffd3e0',fg:'#5e0a28',s:"L’amour d’une mère",d:[12.7,5.7],h:[9.6,4.3],g:'remercier',t:"Aux États-Unis, l’œillet accompagne la fête des Mères depuis 1908. L’habitude est restée d’en offrir un de couleur, rose ou rouge, pour fêter sa maman."},
-campanule:{n:"Campanule",le:"la campanule",m:"Ton amitié compte.",bg:'#f4805f',fg:'#2a0a05',s:"L’amitié et la gratitude",d:[14.1,null],h:[8.6,null],g:'remercier',t:"Une petite cloche qui dit merci. On l’offre à ceux dont l’amitié est précieuse, sans attendre une occasion."},
+campanule:{n:"Campanule",le:"la campanule",m:"Ton amitié compte.",bg:'#f4805f',fg:'#2a0a05',s:"L’amitié et la gratitude",d:[14.1,6.1],h:[8.6,3.7],g:'remercier',t:"Une petite cloche qui dit merci. On l’offre à ceux dont l’amitié est précieuse, sans attendre une occasion."},
 tulipe:{n:"Tulipe",le:"la tulipe",m:"J’ai quelque chose à te dire.",bg:'#3a3a9e',fg:'#ffedc4',s:"La déclaration",d:[10.3,5.4],h:[11.9,6.2],g:'aimer',t:"La tulipe rouge est la fleur de la déclaration : celle d’un amour sincère, souvent d’un amour qui commence."},
-anemone:{n:"Anémone",le:"l’anémone",m:"Ça va passer.",bg:'#f9dd6b',fg:'#2f1d5e',s:"La persévérance",d:[13.1,null],h:[4.6,null],g:'soutenir',t:"Son nom vient du mot grec pour le vent, et on lui prête la persévérance. Les coups de vent passent, elle reste."},
+anemone:{n:"Anémone",le:"l’anémone",m:"Ça va passer.",bg:'#f9dd6b',fg:'#2f1d5e',s:"La persévérance",d:[13.1,5.9],h:[4.6,2.1],g:'soutenir',t:"Son nom vient du mot grec pour le vent, et on lui prête la persévérance. Les coups de vent passent, elle reste."},
 pivoine:{n:"Pivoine",le:"la pivoine",m:"Je te souhaite du bonheur.",bg:'#c23622',fg:'#fff0f3',s:"La promesse de bonheur",d:[13.3,6.0],h:[9.9,4.3],g:'feter',t:"Ronde et généreuse, la pivoine promet le bonheur. C’est l’une des fleurs préférées des mariages, en Asie comme en Europe."},
-edelweiss:{n:"Edelweiss",le:"l’edelweiss",m:"Rien ne t’arrête.",bg:'#30407a',fg:'#eaeeff',s:"Le courage",d:[13.8,null],h:[4.5,null],g:'soutenir',t:"Il pousse en haute montagne, là où il faut monter le chercher. Autrefois, en rapporter un passait pour une preuve de courage."},
-cerisier:{n:"Cerisier",le:"la fleur de cerisier",m:"Profite de l’instant.",bg:'#3b2352',fg:'#ffdbe6',s:"La beauté de l’instant",d:[13.4,null],h:[4.9,null],g:'feter',t:"Au Japon, on se réunit chaque printemps sous les cerisiers, en fleur quelques jours seulement. Leur fleur rappelle de vivre les beaux moments pendant qu’ils sont là."},
+edelweiss:{n:"Edelweiss",le:"l’edelweiss",m:"Rien ne t’arrête.",bg:'#30407a',fg:'#eaeeff',s:"Le courage",d:[13.8,6.3],h:[4.5,2.0],g:'soutenir',t:"Il pousse en haute montagne, là où il faut monter le chercher. Autrefois, en rapporter un passait pour une preuve de courage."},
+cerisier:{n:"Cerisier",le:"la fleur de cerisier",m:"Profite de l’instant.",bg:'#3b2352',fg:'#ffdbe6',s:"La beauté de l’instant",d:[13.4,6.0],h:[4.9,2.2],g:'feter',t:"Au Japon, on se réunit chaque printemps sous les cerisiers, en fleur quelques jours seulement. Leur fleur rappelle de vivre les beaux moments pendant qu’ils sont là."},
 camelia:{n:"Camélia",le:"le camélia",m:"Je t’admire.",bg:'#cdc1f3',fg:'#3c0c26',s:"L’admiration",d:[12.6,5.9],h:[6.0,2.5],g:'feter',t:"Des pétales rangés avec une précision parfaite. Le camélia dit l’admiration, et la fierté qu’on a pour quelqu’un."},
-pensee:{n:"Pensée",le:"la pensée",m:"Je pense à toi.",bg:'#ffb9a6',fg:'#3c0f2a',s:"Le souvenir",d:[11.3,null],h:[9.0,null],g:'aimer',t:"Son nom dit tout. La pensée est la fleur du souvenir, pour quelqu’un qui vous manque."},
-marguerite:{n:"Marguerite",le:"la marguerite",m:"Reste comme tu es.",bg:'#86c8ee',fg:'#0b2b45',s:"La simplicité",d:[13.6,null],h:[4.4,null],g:'remercier',t:"Pas de grand discours : la marguerite dit la simplicité et la sincérité. Pour quelqu’un qu’on aime sans rien vouloir y changer."},
+pensee:{n:"Pensée",le:"la pensée",m:"Je pense à toi.",bg:'#ffb9a6',fg:'#3c0f2a',s:"Le souvenir",d:[11.3,5.5],h:[9.0,4.4],g:'aimer',t:"Son nom dit tout. La pensée est la fleur du souvenir, pour quelqu’un qui vous manque."},
+marguerite:{n:"Marguerite",le:"la marguerite",m:"Reste comme tu es.",bg:'#86c8ee',fg:'#0b2b45',s:"La simplicité",d:[13.6,5.8],h:[4.4,2.0],g:'remercier',t:"Pas de grand discours : la marguerite dit la simplicité et la sincérité. Pour quelqu’un qu’on aime sans rien vouloir y changer."},
 pavot:{n:"Pavot",le:"le pavot",m:"<span style=\"white-space:nowrap\">Repose-toi</span> un peu.",bg:'#ffcfb6',fg:'#56150a',s:"Le repos et les songes",d:[12.6,5.7],h:[5.2,2.3],g:'soutenir',t:"Depuis l’Antiquité, le pavot est lié au sommeil et aux songes. Une façon douce de dire à quelqu’un de lever le pied."},
-chardon:{n:"Chardon",le:"le chardon",m:"Je veille sur toi.",bg:'#c9ecd8',fg:'#123c2a',s:"La protection",d:[10.7,null],h:[12.0,null],g:'feter',t:"C’est l’emblème de l’Écosse. La légende raconte qu’un assaillant, pieds nus dans la nuit, marcha sur un chardon : son cri réveilla le camp, qui fut sauvé. Un gardien tout trouvé pour une nouvelle maison."},
+chardon:{n:"Chardon",le:"le chardon",m:"Je veille sur toi.",bg:'#c9ecd8',fg:'#123c2a',s:"La protection",d:[10.7,5.0],h:[12.0,5.8],g:'feter',t:"C’est l’emblème de l’Écosse. La légende raconte qu’un assaillant, pieds nus dans la nuit, marcha sur un chardon : son cri réveilla le camp, qui fut sauvé. Un gardien tout trouvé pour une nouvelle maison."},
 boutonderose:{n:"Bouton de rose",le:"le bouton de rose",m:"Et si c’était toi ?",bg:'#fbd3da',fg:'#5e0c20',s:"L’amour qui commence",d:[11.6, 5.5],h:[10.7, 5.0],g:'aimer',t:"Dans le langage des fleurs, la rose en bouton dit l’amour naissant. Pour une histoire qui commence, ou pour se souvenir de la façon dont elle a commencé."},
 coeurdemarie:{n:"Cœur-de-Marie",le:"le cœur-de-Marie",m:"Mon cœur est à toi.",bg:'#4b1238',fg:'#ffd9e6',s:"Le cœur donné",d:[11.3, 5.1],h:[9.8, 4.4],g:'aimer',t:"Au jardin, cette fleur pend à sa tige en petits cœurs roses. La nôtre n’en garde qu’un, posé debout dans sa corolle blanche."},
 orchidee:{n:"Orchidée",le:"l’orchidée",m:"Tu es ce que j’ai de plus cher.",bg:'#c31c60',fg:'#fff0f5',s:"L’amour raffiné",d:[12.9, 5.9],h:[11.3, 5.2],g:'aimer',t:"L’orchidée dit l’amour raffiné, celui qu’on choisit avec soin. En pot, elle demande de la patience. Celle-ci ne demande rien."},
@@ -425,7 +425,7 @@ function sheet(k){
   if(!s.open)s.showModal();s.scrollTop=0;
 }
 const price=l=>l.k==='coffret'?P.coffret:l.k==='trio'?P.trio+(l.so?3*P.socle_mini:0):P[l.t]+(l.so?l.t==='mini'?P.socle_mini:P.socle:0)+(l.g==='perso'?P.texte_socle||0:0);
-let LT;const lettres=()=>LT||(LT=new Promise((ok,non)=>{const e=document.createElement('script');e.src=pic('').replace('img/.webp','js/gravure.js?v=10fda2e6');e.onload=()=>ok(window.Gravure);e.onerror=()=>{LT=null;non()};document.head.append(e)}));
+let LT;const lettres=()=>LT||(LT=new Promise((ok,non)=>{const e=document.createElement('script');e.src=pic('').replace('img/.webp','js/gravure.js?v=663dcce0');e.onload=()=>ok(window.Gravure);e.onerror=()=>{LT=null;non()};document.head.append(e)}));
 /* l'aperçu en direct : sur la grande image, et en gros plan juste au-dessus du champ */
 function gravureVue(k,f){const p=draft.so&&draft.g==='perso';$('pt').hidden=!p;if(!p){$('vt').innerHTML='';return}
   lettres().then(G=>{if(draft.k!==k||draft.g!=='perso'||!draft.so)return;const t=draft.t,x=G.propre(draft.gt),g=$('gros'),m=$('gm'),pb=draft.gt.trim()?G.souci(draft.gt,t):'',n=[...x].length;
